@@ -121,7 +121,7 @@ tests/e2e/               Playwright specs
 - **No template look.** No "hero + three cards + footer". Every section has its own layout idea and one simple, distinct motion (sticky photo story, horizontal scroll, pinned counters, parallax band, word scrub). If a section could belong to any other site, redo it.
 - Palette: ink navy, bone, signal amber (tokens in `globals.css`). Large scale contrast, hairline dividers, calm and industrial, not playful.
 - Every interactive element has hover, `focus-visible`, active and disabled states. No dead CTAs, no `href="#"`. One arrow icon everywhere (`ArrowIcon`).
-- SPA feel: sticky header with anchor links, active-section highlight, smooth anchor scroll, soft page transition. Never hijack native scroll.
+- SPA feel: sticky header with anchor links, active-section highlight and smooth anchor scroll (CSS `scroll-behavior`). Never hijack native scroll.
 
 ## 10. Copy rules (must not read as AI-written)
 
