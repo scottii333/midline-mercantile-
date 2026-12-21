@@ -197,3 +197,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 }
+
+/* Arabic letters join, so tracking would break the words apart. Unlayered, so it beats every utility. */
+[dir="rtl"] *,
+[dir="rtl"] *::before,
+[dir="rtl"] *::after {
+  letter-spacing: normal !important;
+}
