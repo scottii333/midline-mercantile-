@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens for Midline Mercantile: ink navy, bone paper and signal amber, the colours of
+ * night-shift sites and cargo yards. shadcn semantic tokens (:root below) map onto these.
+ */
+@theme {
+  --breakpoint-xs: 20rem; /* 320px */
+
+  /* Content never grows past 1400px; only section backgrounds span the screen. */
+  --container-site: 87.5rem;
+
+  --color-ink: #0b1620;
+  --color-night: #08121a;
+  --color-deep: #12232f;
+  --color-steel: #5b6b78;
+  --color-slate-mute: #4b5964;
+  --color-bone: #f3f0e8;
+  --color-paper: #faf8f3;
+  --color-sand: #e4dfd2;
+  --color-amber: #e8a317;
+  --color-amber-deep: #8a5a00;
+  --color-amber-soft: #f6d58a;
+  --color-line-dark: #24384a;
+  --color-error: #b42318;
+  --color-error-wash: #fef6f5;
+  --color-field: #7a8a95;
+
+  --text-display: clamp(2.5rem, 1.2rem + 6.4vw, 6.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+  --text-headline: clamp(2rem, 1.3rem + 3.2vw, 4.5rem);
+  --text-headline--line-height: 1.02;
+  --text-headline--letter-spacing: -0.03em;
+  --text-title: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.02em;
+  --text-statement: clamp(1.75rem, 1.1rem + 3vw, 3.75rem);
+  --text-statement--line-height: 1.12;
+  --text-statement--letter-spacing: -0.025em;
+  --text-figure: clamp(3.25rem, 1.5rem + 7.5vw, 8rem);
+  --text-figure--line-height: 0.85;
+  --text-figure--letter-spacing: -0.05em;
+  --text-lede: 1.125rem;
+  --text-lede--line-height: 1.55;
+  --text-nav: 0.9375rem;
+  --text-nav--line-height: 1.4;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.18em;
+  --text-field: 1.0625rem;
+  --text-field--line-height: 1.5;
+
+  /* Partner marquee: the track holds two copies, so half its width is one seamless loop. */
+  --animate-marquee: marquee 32s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  --shadow-card: 0 30px 60px -36px rgb(8 18 26 / 0.55);
+  --shadow-lift: 0 18px 40px -22px rgb(8 18 26 / 0.5);
+
+  --ease-power3-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-power3-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Photos and photo cards: the one rounded shape. Bands, buttons and fields stay square. */
+  --radius-photo: 0.5rem;
+}
+
+/* Full-bleed band whose content lines up with <Container>: 16/24/32px gutters, capped at 1400px. */
+@utility site-x {
+  padding-inline: max(
+    var(--site-gutter),
+    calc((100% - var(--container-site)) / 2 + var(--site-gutter))
+  );
+}
+
+:root {
+  --site-gutter: 1rem;
+
+  --background: var(--color-bone);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-ink);
+  --primary-foreground: var(--color-bone);
+  --secondary: var(--color-sand);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-sand);
+  --muted-foreground: var(--color-slate-mute);
+  --accent: var(--color-amber);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-error);
+  --border: #cfc9ba;
+  --input: var(--color-field);
+  --ring: var(--color-amber);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --site-gutter: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --site-gutter: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    /* Anchor links glide. Off under reduced motion below. */
+    scroll-behavior: smooth;
+    /* The sticky header (4rem) must not cover an anchor target. */
+    scroll-padding-top: 4rem;
+    @apply font-sans;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Owner decision: no visible scrollbars anywhere. Scrolling still works with wheel, touch and keys. */
+  html,
+  * {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  [dir="rtl"] body,
+  :lang(ar) {
+    font-family: var(--font-arabic);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-jakarta), ui-sans-serif, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
