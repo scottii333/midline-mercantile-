@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+const PORT = 3510;
 const BASE_URL = `http://localhost:${PORT}`;
 const isCI = Boolean(process.env.CI);
 
@@ -44,7 +44,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run start -- -p ${PORT}`,
     url: BASE_URL,
-    reuseExistingServer: !isCI,
+    // Never reuse a server: another project on this machine may already own the port.
+    reuseExistingServer: false,
     timeout: 180_000,
   },
 });
