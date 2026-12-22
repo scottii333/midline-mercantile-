@@ -100,7 +100,7 @@ export function HeaderNav({
         id="mobile-menu"
         aria-label={navLabel}
         onClose={() => setIsOpen(false)}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-dvw max-w-none bg-paper p-0 text-ink backdrop:bg-transparent [&_:focus-visible]:outline-signal-deep"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-dvw max-w-none bg-paper p-0 text-ink backdrop:bg-transparent"
       >
         <span aria-hidden="true" className={`absolute inset-x-0 top-16 h-0.5 ${HEADER_EDGE}`} />
         <div className="flex h-full flex-col px-4 sm:px-6">

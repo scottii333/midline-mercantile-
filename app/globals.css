@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens for Midline Mercantile, taken from the logo: deep navy, signal blue and silver.
- * shadcn semantic tokens (:root below) map onto these.
+ * Design tokens for Midline Mercantile. Anchored on the logo's navy, blue and silver, softened so
+ * large areas stay calm: a lifted navy (dusk, tide) for dark bands, a blue wash (mist) and cool
+ * silver neutrals for light ones. shadcn semantic tokens (:root below) map onto these.
  */
 @theme {
   --breakpoint-xs: 20rem; /* 320px */
@@ -14,21 +15,26 @@
   /* Content never grows past 1400px; only section backgrounds span the screen. */
   --container-site: 87.5rem;
 
-  --color-ink: #080e52;
-  --color-night: #060745;
-  --color-deep: #0d1467;
-  --color-steel: #798d9e;
-  --color-slate-mute: #4d6371;
-  --color-bone: #eef2f6;
+  --color-ink: #101c4f;
+  --color-night: #0b1540;
+  --color-deep: #182a68;
+  --color-dusk: #23428a;
+  --color-tide: #134a8f;
+  --color-steel: #7f93a6;
+  --color-slate-mute: #46596d;
+  --color-bone: #edf1f6;
   --color-paper: #f7f9fc;
-  --color-sand: #dae2e9;
-  --color-signal: #04b2f3;
-  --color-signal-deep: #0362b1;
-  --color-signal-soft: #5cbdea;
-  --color-line-dark: #04398f;
+  --color-sand: #d9e1ea;
+  --color-mist: #e3ecf7;
+  --color-silver: #c3cfdb;
+  --color-signal: #3badea;
+  --color-signal-deep: #0b61a8;
+  --color-signal-soft: #8ccdf1;
+  --color-line-dark: #2f4d8f;
   --color-error: #b42318;
   --color-error-wash: #fef6f5;
-  --color-field-border: #677c8e;
+  --color-error-soft: #ffb4a8;
+  --color-field-border: #60768a;
 
   --text-display: clamp(2.5rem, 1.2rem + 6.4vw, 6.75rem);
   --text-display--line-height: 0.98;
@@ -63,14 +69,39 @@
     }
   }
 
-  --shadow-card: 0 30px 60px -36px rgb(6 7 69 / 0.55);
-  --shadow-lift: 0 18px 40px -22px rgb(6 7 69 / 0.5);
+  --shadow-card: 0 1px 2px rgb(16 28 79 / 0.06), 0 12px 32px -12px rgb(16 28 79 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(16 28 79 / 0.08), 0 24px 48px -16px rgb(16 28 79 / 0.32);
 
   --ease-power3-out: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-power3-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 
-  /* Photos and photo cards: the one rounded shape. Bands, buttons and fields stay square. */
-  --radius-photo: 0.5rem;
+  /*
+   * Shapes are soft and nested: outer radius = inner radius + padding. Buttons and chips are pills,
+   * like the round logo; fields are a calmer 14px; photos 16px; cards 24px; section sheets 32px.
+   */
+  --radius-chip: 9999px;
+  --radius-button: 9999px;
+  --radius-field: 0.875rem;
+  --radius-photo: 1rem;
+  --radius-card: 1.5rem;
+  --radius-band: 2rem;
+  --radius-header: 1.25rem;
+}
+
+/*
+ * Honeycomb texture from the logo's hexagon globe. Decorative only: put it on an absolutely
+ * positioned, aria-hidden layer and set its strength with an opacity utility. It fades out
+ * toward the bottom-start corner so it never competes with text.
+ */
+@utility hex-field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66 0 50V16L28 0l28 16v34zM28 66v34M0 84l28 16 28-16M28 34 0 50M28 34l28 16' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 70%);
+}
+@utility hex-field-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66 0 50V16L28 0l28 16v34zM28 66v34M0 84l28 16 28-16M28 34 0 50M28 34l28 16' fill='none' stroke='%230b61a8' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 70%);
 }
 
 /* Full-bleed band whose content lines up with <Container>: 16/24/32px gutters, capped at 1400px. */
@@ -99,9 +130,15 @@
   --accent: var(--color-signal);
   --accent-foreground: var(--color-ink);
   --destructive: var(--color-error);
-  --border: #c3cfdb;
+  --border: var(--color-silver);
   --input: var(--color-field-border);
-  --ring: var(--color-signal);
+  /* Focus ring: dark blue on light surfaces; `.on-dark` flips it to a light blue. */
+  --ring: var(--color-signal-deep);
+}
+
+/* Add to every dark section so keyboard focus stays visible on it. */
+.on-dark {
+  --ring: var(--color-signal-soft);
 }
 
 @media (min-width: 40rem) {
@@ -148,7 +185,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 

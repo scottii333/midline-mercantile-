@@ -4,18 +4,18 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Buttons and button-looking links. Square corners, at least 48px tall (the 44px tap target rule),
- * with hover, focus-visible, active and disabled states.
+ * Buttons and button-looking links. Pill-shaped like the round logo, at least 48px tall (the 44px
+ * tap target rule), with hover, focus-visible, active and disabled states.
  */
 export const buttonVariants = cva(
-  "inline-flex min-h-12 shrink-0 items-center justify-center gap-3 px-6 text-nav font-semibold whitespace-nowrap transition-[background-color,color,transform] duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
+  "inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-button px-7 text-nav font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring active:translate-y-px active:scale-98 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none motion-reduce:transition-none",
   {
     variants: {
       variant: {
-        signal: "bg-signal text-ink hover:bg-signal-soft",
-        brand: "bg-signal-deep text-paper hover:bg-ink",
-        ink: "bg-ink text-bone hover:bg-deep",
-        outline: "border border-bone/50 text-bone hover:bg-bone hover:text-ink",
+        signal: "bg-signal text-ink hover:bg-signal-soft hover:shadow-lift active:bg-signal-soft",
+        brand: "bg-signal-deep text-paper hover:bg-dusk hover:shadow-lift active:bg-deep",
+        ink: "bg-ink text-bone hover:bg-deep hover:shadow-lift active:bg-night",
+        outline: "border border-bone/60 text-bone hover:bg-bone hover:text-ink active:bg-sand",
       },
       size: {
         md: "min-h-12",

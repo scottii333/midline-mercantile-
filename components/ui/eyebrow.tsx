@@ -20,7 +20,7 @@ export function Eyebrow({
     <Tag
       className={cn(
         "flex items-center gap-3 text-eyebrow font-semibold uppercase",
-        tone === "dark" ? "text-slate-mute" : "text-bone/80",
+        tone === "dark" ? "text-slate-mute" : "text-signal-soft",
         className,
       )}
       {...props}
