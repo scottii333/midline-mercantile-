@@ -113,13 +113,14 @@ tests/e2e/               Playwright specs
 - Every colour, font, radius and shadow is a `@theme` token. No arbitrary hex values.
 - Container: `mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8`. **Site max width 1400px.** Only section backgrounds may span the screen; content stays inside the container (check 1920 and 2560).
 - No horizontal scroll at 320px (`min-w-0` on flex/grid children, `break-words` on emails). Tap targets 44×44px. Body text at least 16px. Use `dvh`/`svh`, never `vh`. Every image gets matching `sizes`.
-- Fluid type with `clamp()` tokens. One rounded shape for photos (`rounded-photo`, 8px); bands, buttons and fields stay square.
+- Fluid type with `clamp()` tokens. Shapes are soft and use the radius tokens only: `rounded-button` and `rounded-chip` (pills, like the round logo), `rounded-field` (14px), `rounded-photo` (16px), `rounded-card` (24px), `rounded-band` (32px, for section sheets) and `rounded-header`. Nested radius = inner radius + padding. No sharp corners on buttons, fields, cards or photos (owner decision, Dec 2026).
 - No visible scrollbars (hidden in `globals.css`; scrolling still works).
 
 ## 9. Design rules (modern, not generic)
 
 - **Image-led.** Real-looking photography carries every section. Icons are for UI controls only, no emoji, inline SVG with `aria-hidden`. Every image goes through `next/image` with width/height or `fill`, AVIF/WebP, and a real `alt` (no keyword stuffing, `alt=""` if decorative).
 - **No template look.** No "hero + three cards + footer". Every section has its own layout idea and one simple, distinct motion (sticky photo story, horizontal scroll, pinned counters, parallax band, word scrub). If a section could belong to any other site, redo it.
+- Dark sections carry the `on-dark` class so the focus ring flips to a light blue. Surface rhythm: no two neighbouring sections share a surface. Texture comes from `hex-field` / `hex-field-light` on an `aria-hidden` layer, never on text.
 - Palette is sampled from the logo (indigo `ink`/`night`/`deep`, `signal` cyan-blue, `signal-deep`, silver `steel`/`sand`, cool `bone`/`paper`); tokens in `globals.css`. Re-measure from `design/logo-master.png`, never eyeball. Large scale contrast, hairline dividers, calm and industrial, not playful.
 - **Logo:** the owner's artwork is `design/logo-master.png`. The site shows the vector trace `public/images/logo.svg` (layered paths with real gradients); favicon, Apple and manifest icons are PNGs cut from the master. Never redraw or recolour it. The header is paper (the logo's own ground) with a two-line lockup and a navy-to-blue edge; `brandLines()` builds the lockup. `proxy.ts` must exclude every root icon file by exact name.
 - Never give a colour token the same name as a text-size token: `text-field` is both, and the colour wins silently.
