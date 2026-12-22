@@ -5,25 +5,32 @@ import { COMPANY } from "@/content/company";
 import { SUPPLIERS } from "@/content/home";
 import { getLocale } from "@/lib/i18n/locale";
 
-const NAME = "text-headline font-semibold whitespace-nowrap";
+const PILL =
+  "inline-flex rounded-chip border border-silver bg-paper px-8 py-3 text-title font-semibold whitespace-nowrap shadow-card";
 
 function SupplierRow({ isCopy = false }: { isCopy?: boolean }) {
   return (
     <ul
       aria-hidden={isCopy ? "true" : undefined}
-      className="flex shrink-0 items-center gap-10 pe-10"
+      className="relative flex shrink-0 items-center gap-6 pe-6"
     >
       {COMPANY.suppliers.map((name) => (
-        <li key={name} className="flex items-center gap-10">
-          <span className={NAME}>{name}</span>
-          <span aria-hidden="true" className="size-3 shrink-0 bg-signal" />
+        <li key={name} className="flex items-center gap-6">
+          <span className={PILL}>{name}</span>
+          <span
+            aria-hidden="true"
+            className="size-3 shrink-0 rounded-full bg-signal ring-4 ring-mist"
+          />
         </li>
       ))}
     </ul>
   );
 }
 
-/** The five partner makers as plain names in a slow loop. A wrapped static list under reduced motion. */
+/**
+ * The five partner makers as pills threaded on one line, the "midline", in a slow loop that
+ * pauses on hover. A wrapped static list of pills under reduced motion.
+ */
 export async function SuppliersSection() {
   const locale = await getLocale();
   const { eyebrow, title, note } = SUPPLIERS[locale];
@@ -31,8 +38,9 @@ export async function SuppliersSection() {
     <section
       id="suppliers"
       aria-labelledby="suppliers-title"
-      className="border-y border-sand bg-sand/50 py-20 lg:py-32"
+      className="relative isolate overflow-hidden bg-linear-to-b from-mist to-bone py-20 lg:py-32"
     >
+      <div aria-hidden="true" className="absolute inset-0 -z-10 hex-field-light opacity-15" />
       <Reveal>
         <Container>
           <div data-reveal className="max-w-3xl">
@@ -42,15 +50,23 @@ export async function SuppliersSection() {
             </h2>
             <p className="mt-4 text-lede text-slate-mute">{note}</p>
           </div>
-          <div data-reveal="rise" className="mt-12 overflow-hidden lg:mt-16" dir="ltr">
-            <div className="flex w-max animate-marquee motion-reduce:hidden">
+          <div
+            data-reveal="rise"
+            className="mt-12 overflow-hidden mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] py-6 lg:mt-16"
+            dir="ltr"
+          >
+            <div className="relative flex w-max animate-marquee hover:paused motion-reduce:hidden">
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-linear-to-r from-silver via-signal to-silver"
+              />
               <SupplierRow />
               <SupplierRow isCopy />
             </div>
             <div className="hidden motion-reduce:block">
-              <ul className="flex flex-wrap gap-x-10 gap-y-4">
+              <ul className="flex flex-wrap gap-4">
                 {COMPANY.suppliers.map((name) => (
-                  <li key={name} className={NAME}>
+                  <li key={name} className={PILL}>
                     {name}
                   </li>
                 ))}
