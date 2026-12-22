@@ -3,17 +3,19 @@ import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { HexClip } from "@/components/ui/hex-clip";
 import { WHY } from "@/content/home";
 import { PHOTOS } from "@/content/media";
 import { getLocale } from "@/lib/i18n/locale";
 
-/** Sticky heading and photo on one side, six numbered reasons scrolling on the other. */
+/** Sticky heading and a hexagon photo on one side, six numbered reasons as soft cards on the other. */
 export async function WhySection() {
   const locale = await getLocale();
   const { eyebrow, title, items } = WHY[locale];
   const photo = PHOTOS.engineers;
   return (
-    <section id="why" aria-labelledby="why-title" className="bg-bone py-20 lg:py-32">
+    <section id="why" aria-labelledby="why-title" className="bg-paper py-20 lg:py-32">
+      <HexClip />
       <Reveal>
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -26,27 +28,30 @@ export async function WhySection() {
               </div>
               <div
                 data-reveal="side"
-                className="relative mt-8 hidden aspect-4/5 max-h-[55dvh] overflow-hidden rounded-photo lg:block"
+                className="relative mt-8 hidden aspect-4/5 max-h-[55dvh] lg:block"
               >
-                <Image
-                  src={photo.image}
-                  alt={photo.alt[locale]}
-                  fill
-                  sizes="(min-width: 1400px) 540px, 40vw"
-                  className="object-cover"
-                />
+                <div className="absolute inset-0 scale-[1.04] bg-linear-to-br from-silver to-mist [clip-path:url(#hex-clip)]" />
+                <div className="absolute inset-0 [clip-path:url(#hex-clip)]">
+                  <Image
+                    src={photo.image}
+                    alt={photo.alt[locale]}
+                    fill
+                    sizes="(min-width: 1400px) 540px, 40vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>
-          <ol className="lg:col-span-7">
+          <ol className="grid gap-4 lg:col-span-7">
             {items.map((item, index) => (
               <li
                 key={item.title}
                 data-reveal="rise"
-                className="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-ink/20 py-8 first:border-t-2 first:border-ink sm:grid-cols-[4rem_1fr]"
+                className="flex gap-5 rounded-card border border-silver bg-bone p-6 transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-lift motion-reduce:transition-none"
               >
                 <span
-                  className="pt-1 text-eyebrow font-semibold text-signal-deep"
+                  className="grid size-12 shrink-0 place-items-center bg-signal-deep text-eyebrow font-semibold text-paper [clip-path:url(#hex-clip)]"
                   aria-hidden="true"
                 >
                   {String(index + 1).padStart(2, "0")}
