@@ -13,6 +13,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         signal: "bg-signal text-ink hover:bg-signal-soft",
+        brand: "bg-signal-deep text-paper hover:bg-ink",
         ink: "bg-ink text-bone hover:bg-deep",
         outline: "border border-bone/50 text-bone hover:bg-bone hover:text-ink",
       },
