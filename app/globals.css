@@ -14,21 +14,21 @@
   /* Content never grows past 1400px; only section backgrounds span the screen. */
   --container-site: 87.5rem;
 
-  --color-ink: #08122e;
-  --color-night: #050b1f;
-  --color-deep: #0e1d44;
-  --color-steel: #5f7384;
-  --color-slate-mute: #44566a;
+  --color-ink: #080e52;
+  --color-night: #060745;
+  --color-deep: #0d1467;
+  --color-steel: #798d9e;
+  --color-slate-mute: #4d6371;
   --color-bone: #eef2f6;
   --color-paper: #f7f9fc;
-  --color-sand: #dce4ec;
-  --color-signal: #1ea0f0;
-  --color-signal-deep: #0457a8;
-  --color-signal-soft: #a8dcfb;
-  --color-line-dark: #1c2d5a;
+  --color-sand: #dae2e9;
+  --color-signal: #04b2f3;
+  --color-signal-deep: #0362b1;
+  --color-signal-soft: #5cbdea;
+  --color-line-dark: #04398f;
   --color-error: #b42318;
   --color-error-wash: #fef6f5;
-  --color-field: #6b7f94;
+  --color-field-border: #677c8e;
 
   --text-display: clamp(2.5rem, 1.2rem + 6.4vw, 6.75rem);
   --text-display--line-height: 0.98;
@@ -63,8 +63,8 @@
     }
   }
 
-  --shadow-card: 0 30px 60px -36px rgb(5 11 31 / 0.55);
-  --shadow-lift: 0 18px 40px -22px rgb(5 11 31 / 0.5);
+  --shadow-card: 0 30px 60px -36px rgb(6 7 69 / 0.55);
+  --shadow-lift: 0 18px 40px -22px rgb(6 7 69 / 0.5);
 
   --ease-power3-out: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-power3-in-out: cubic-bezier(0.76, 0, 0.24, 1);
@@ -100,7 +100,7 @@
   --accent-foreground: var(--color-ink);
   --destructive: var(--color-error);
   --border: #c3cfdb;
-  --input: var(--color-field);
+  --input: var(--color-field-border);
   --ring: var(--color-signal);
 }
 
