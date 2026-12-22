@@ -17,7 +17,7 @@ export default async function NotFound() {
   const ui = UI[await getLocale()];
   return (
     <PageFrame>
-      <div className="bg-night pt-32 pb-24 text-bone lg:pt-44 lg:pb-40">
+      <div className="on-dark bg-night pt-32 pb-24 text-bone lg:pt-44 lg:pb-40">
         <Container>
           <p aria-hidden="true" className="text-figure font-semibold text-signal">
             404

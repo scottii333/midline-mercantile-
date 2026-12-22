@@ -22,7 +22,7 @@ export default async function PrivacyPage() {
           <h1 className="text-headline font-semibold">{heading}</h1>
           <div className="mt-12 max-w-2xl">
             {sections.map((section) => (
-              <section key={section.title} className="border-t border-ink/20 py-6">
+              <section key={section.title} className="border-t border-silver py-6">
                 <h2 className="text-title font-semibold">{section.title}</h2>
                 <p className="mt-2 text-lede text-slate-mute">{section.text}</p>
               </section>
