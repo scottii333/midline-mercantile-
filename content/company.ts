@@ -10,6 +10,11 @@ import type { Localized } from "@/content/types";
  */
 export const COMPANY = {
   name: { en: "Midline Mercantile", ar: "ميدلاين التجارية" } satisfies Localized<string>,
+  /** Legal form as printed on the owner's logo. TODO(confirm): the free zone and the licence number. */
+  legalName: {
+    en: "Midline Mercantile FZE",
+    ar: "ميدلاين التجارية FZE",
+  } satisfies Localized<string>,
   /** Supplier makers, shown as plain names. Never their logos (trademarks). */
   suppliers: ["Zoomlion", "XCMG", "Sinotruk", "Jingxin Machinery", "East Glass Machinery"],
   figures: { activities: 4, suppliers: 5, projects: 13, colleagues: 35 },
