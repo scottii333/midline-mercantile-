@@ -10,6 +10,9 @@ const STORY = {
   start: "top 75%",
   end: "top 25%",
   scrub: 0.6,
+  /** The circuit line beside the list draws from the top while the list crosses the screen. */
+  spineStart: "top 60%",
+  spineEnd: "bottom 70%",
   /** The incoming photo settles from this scale, so it drifts slower than its frame. */
   imageScale: 1.2,
 } as const;
@@ -33,6 +36,20 @@ export function ActivityStory({ frames, children }: ActivityStoryProps) {
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const items = gsap.utils.toArray<HTMLElement>("[data-story-item]");
         const photos = gsap.utils.toArray<HTMLElement>("[data-story-frame]");
+        gsap.fromTo(
+          "[data-story-spine]",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "[data-story-list]",
+              start: STORY.spineStart,
+              end: STORY.spineEnd,
+              scrub: STORY.scrub,
+            },
+          },
+        );
         photos.forEach((photo, index) => {
           if (index === 0) return;
           const trigger = {
@@ -60,7 +77,7 @@ export function ActivityStory({ frames, children }: ActivityStoryProps) {
   return (
     <div ref={scope} className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="hidden lg:col-span-5 lg:block motion-reduce:lg:hidden">
-        <div className="sticky top-24 aspect-4/5 max-h-[calc(100dvh-8rem)] w-full overflow-hidden rounded-photo bg-deep">
+        <div className="sticky top-24 aspect-4/5 max-h-[calc(100dvh-8rem)] w-full overflow-hidden rounded-card bg-deep">
           {frames.map((frame, index) => (
             <div
               key={frame.id}
@@ -79,7 +96,14 @@ export function ActivityStory({ frames, children }: ActivityStoryProps) {
           ))}
         </div>
       </div>
-      <div className="lg:col-span-7">{children}</div>
+      <div data-story-list className="relative lg:col-span-7">
+        <span
+          aria-hidden="true"
+          data-story-spine
+          className="absolute inset-y-0 start-[0.9375rem] hidden w-0.5 origin-top bg-linear-to-b from-signal-deep to-signal lg:block"
+        />
+        {children}
+      </div>
     </div>
   );
 }

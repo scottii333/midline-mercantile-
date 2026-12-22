@@ -25,7 +25,7 @@ export async function HeroSection() {
   const text = HERO[locale];
   const photo = PHOTOS.hero;
   return (
-    <HeroMotion className="relative isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-night text-bone">
+    <HeroMotion className="on-dark relative isolate flex min-h-dvh flex-col justify-end overflow-hidden rounded-b-band bg-night text-bone">
       <div data-bleed className="absolute inset-0 -z-10">
         <div data-hero-image-drift className="absolute inset-x-0 -inset-y-[8%]">
           <div data-hero-image className="absolute inset-0">
@@ -41,6 +41,7 @@ export async function HeroSection() {
           </div>
         </div>
         <div className="absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/20" />
+        <div aria-hidden="true" className="absolute inset-0 hex-field opacity-20" />
       </div>
 
       <Container className="pt-32 pb-8 lg:pb-12">
@@ -69,12 +70,12 @@ export async function HeroSection() {
 
         <dl
           data-hero-fade
-          className="mt-12 grid grid-cols-2 border-t border-bone/25 lg:mt-16 lg:grid-cols-4"
+          className="mt-12 grid grid-cols-2 overflow-hidden rounded-card border border-bone/25 bg-night/70 md:backdrop-blur-md lg:mt-16 lg:grid-cols-4 lg:rounded-full"
         >
           {text.facts.map((fact, index) => (
             <div
               key={fact.label}
-              className="border-b border-bone/25 py-5 pe-4 lg:border-b-0 lg:not-first:border-s lg:not-first:ps-6"
+              className="border-bone/20 px-6 py-5 even:border-s nth-[n+3]:border-t lg:px-8 lg:not-first:border-s lg:nth-[n+3]:border-t-0"
             >
               <dd className="text-headline font-semibold">
                 <CountUp value={FIGURES[index]} isScrubbed={false} />

@@ -19,11 +19,17 @@ export function ActivityItem({ activity, index, photo, locale }: ActivityItemPro
   return (
     <li
       data-story-item
-      className="border-t border-sand py-10 first:border-t-0 first:pt-0 lg:flex lg:min-h-[80dvh] lg:flex-col lg:justify-center"
+      className="group/item relative border-t border-silver py-10 first:border-t-0 first:pt-0 lg:flex lg:min-h-[80dvh] lg:flex-col lg:justify-center lg:ps-16"
     >
+      <span
+        aria-hidden="true"
+        className="absolute start-0 top-10 hidden size-8 place-items-center rounded-full border-2 border-signal-deep bg-bone text-eyebrow font-semibold text-signal-deep group-first/item:top-0 lg:grid"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
       <div
         data-reveal="rise"
-        className="relative mb-6 aspect-4/3 overflow-hidden rounded-photo lg:hidden motion-reduce:lg:mb-6 motion-reduce:lg:block"
+        className="relative mb-6 aspect-4/3 overflow-hidden rounded-card lg:hidden motion-reduce:lg:mb-6 motion-reduce:lg:block"
       >
         <Image
           src={photo.image}
@@ -34,7 +40,10 @@ export function ActivityItem({ activity, index, photo, locale }: ActivityItemPro
         />
       </div>
       <div data-reveal>
-        <span className="block text-eyebrow font-semibold text-signal-deep" aria-hidden="true">
+        <span
+          className="block text-eyebrow font-semibold text-signal-deep lg:hidden"
+          aria-hidden="true"
+        >
           {String(index + 1).padStart(2, "0")}
         </span>
         <h3 className="mt-3 text-headline font-semibold text-balance">{activity.title}</h3>
@@ -42,7 +51,10 @@ export function ActivityItem({ activity, index, photo, locale }: ActivityItemPro
       </div>
       <ul data-reveal="rise" className="mt-6 flex flex-wrap gap-2">
         {activity.points.map((point) => (
-          <li key={point} className="border border-ink/25 px-4 py-2 text-base">
+          <li
+            key={point}
+            className="rounded-chip border border-silver bg-paper px-4 py-1.5 text-base text-ink"
+          >
             {point}
           </li>
         ))}
