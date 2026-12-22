@@ -46,7 +46,7 @@ export async function WhySection() {
                 className="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-ink/20 py-8 first:border-t-2 first:border-ink sm:grid-cols-[4rem_1fr]"
               >
                 <span
-                  className="pt-1 text-eyebrow font-semibold text-amber-deep"
+                  className="pt-1 text-eyebrow font-semibold text-signal-deep"
                   aria-hidden="true"
                 >
                   {String(index + 1).padStart(2, "0")}

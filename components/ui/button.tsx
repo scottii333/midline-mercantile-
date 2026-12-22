@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils";
  * with hover, focus-visible, active and disabled states.
  */
 export const buttonVariants = cva(
-  "inline-flex min-h-12 shrink-0 items-center justify-center gap-3 px-6 text-nav font-semibold whitespace-nowrap transition-[background-color,color,transform] duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
+  "inline-flex min-h-12 shrink-0 items-center justify-center gap-3 px-6 text-nav font-semibold whitespace-nowrap transition-[background-color,color,transform] duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
   {
     variants: {
       variant: {
-        amber: "bg-amber text-ink hover:bg-amber-soft",
+        signal: "bg-signal text-ink hover:bg-signal-soft",
         ink: "bg-ink text-bone hover:bg-deep",
         outline: "border border-bone/50 text-bone hover:bg-bone hover:text-ink",
       },
@@ -21,7 +21,7 @@ export const buttonVariants = cva(
         lg: "min-h-14 px-8",
       },
     },
-    defaultVariants: { variant: "amber", size: "md" },
+    defaultVariants: { variant: "signal", size: "md" },
   },
 );
 

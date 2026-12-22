@@ -6,7 +6,7 @@ const BADGE_TONES = {
   /** On light backgrounds. */
   dark: "bg-ink text-bone",
   /** On dark sections and photos. */
-  amber: "bg-amber text-ink",
+  signal: "bg-signal text-ink",
 } as const;
 
 type ArrowIconProps = {
@@ -22,7 +22,7 @@ type ArrowIconProps = {
 export function ArrowIcon({
   direction = "right",
   variant = "plain",
-  tone = "amber",
+  tone = "signal",
   className,
 }: ArrowIconProps) {
   const Icon = direction === "up-right" ? ArrowUpRight : ArrowRight;

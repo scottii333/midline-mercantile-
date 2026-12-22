@@ -15,7 +15,7 @@ type Text = (typeof CONTACT)["en"];
 const IDLE: EnquiryState = { status: "idle" };
 
 const CONTROL =
-  "block min-h-12 w-full border-2 border-bone/40 bg-transparent px-4 py-3 text-field text-bone transition-colors hover:border-bone/70 focus:border-amber focus:outline-none aria-invalid:border-amber-soft";
+  "block min-h-12 w-full border-2 border-bone/40 bg-transparent px-4 py-3 text-field text-bone transition-colors hover:border-bone/70 focus:border-signal focus:outline-none aria-invalid:border-signal-soft";
 
 type FieldProps = {
   name: string;
@@ -36,7 +36,7 @@ function Field({ name, label, hint, error, children }: FieldProps) {
       </label>
       {children({ id, describedBy: error ? errorId : undefined, isInvalid: Boolean(error) })}
       {error ? (
-        <p id={errorId} className="mt-2 text-nav text-amber-soft">
+        <p id={errorId} className="mt-2 text-nav text-signal-soft">
           {error}
         </p>
       ) : null}
@@ -52,7 +52,7 @@ export function ContactForm({ text }: { text: Text }) {
 
   if (state.status === "success") {
     return (
-      <p role="status" className="border-2 border-amber p-6 text-title font-semibold">
+      <p role="status" className="border-2 border-signal p-6 text-title font-semibold">
         {text.success}
       </p>
     );
@@ -178,7 +178,7 @@ export function ContactForm({ text }: { text: Text }) {
           {isPending ? text.sending : text.submit}
           <ArrowIcon />
         </Button>
-        <p role="alert" className="mt-4 min-h-6 text-nav text-amber-soft">
+        <p role="alert" className="mt-4 min-h-6 text-nav text-signal-soft">
           {state.status === "unavailable" ? text.errors.unavailable : null}
         </p>
       </div>

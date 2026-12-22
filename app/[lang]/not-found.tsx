@@ -19,12 +19,12 @@ export default async function NotFound() {
     <PageFrame>
       <div className="bg-night pt-32 pb-24 text-bone lg:pt-44 lg:pb-40">
         <Container>
-          <p aria-hidden="true" className="text-figure font-semibold text-amber">
+          <p aria-hidden="true" className="text-figure font-semibold text-signal">
             404
           </p>
           <h1 className="mt-6 text-headline font-semibold">{ui.notFoundTitle}</h1>
           <p className="mt-4 text-lede text-bone/80">{ui.notFoundLine}</p>
-          <Link href="/" className={`${buttonVariants({ variant: "amber", size: "lg" })} mt-8`}>
+          <Link href="/" className={`${buttonVariants({ variant: "signal", size: "lg" })} mt-8`}>
             {ui.home}
             <ArrowIcon />
           </Link>

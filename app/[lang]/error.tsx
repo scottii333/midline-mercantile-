@@ -16,7 +16,7 @@ export default function ErrorPage({ retry }: { error: unknown; retry: () => void
         <button
           type="button"
           onClick={retry}
-          className={`${buttonVariants({ variant: "amber", size: "lg" })} mt-8`}
+          className={`${buttonVariants({ variant: "signal", size: "lg" })} mt-8`}
         >
           {ui.retry}
         </button>

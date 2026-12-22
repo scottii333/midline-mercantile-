@@ -58,7 +58,7 @@ export async function HeroSection() {
           {text.lede}
         </p>
         <div data-hero-rise className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/#contact" className={buttonVariants({ variant: "amber", size: "lg" })}>
+          <Link href="/#contact" className={buttonVariants({ variant: "signal", size: "lg" })}>
             {text.primary}
             <ArrowIcon />
           </Link>

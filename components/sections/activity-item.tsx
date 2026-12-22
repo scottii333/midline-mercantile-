@@ -34,7 +34,7 @@ export function ActivityItem({ activity, index, photo, locale }: ActivityItemPro
         />
       </div>
       <div data-reveal>
-        <span className="block text-eyebrow font-semibold text-amber-deep" aria-hidden="true">
+        <span className="block text-eyebrow font-semibold text-signal-deep" aria-hidden="true">
           {String(index + 1).padStart(2, "0")}
         </span>
         <h3 className="mt-3 text-headline font-semibold text-balance">{activity.title}</h3>

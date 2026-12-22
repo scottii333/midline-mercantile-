@@ -27,7 +27,7 @@ const DESKTOP_LINK =
   "relative inline-flex min-h-12 items-center px-3 text-nav text-bone/80 transition-colors hover:text-bone aria-[current=true]:text-bone";
 
 /**
- * Header bar. Desktop: anchor links with the current section underlined in amber. Mobile: a native
+ * Header bar. Desktop: anchor links with the current section underlined in blue. Mobile: a native
  * <dialog> menu (focus is trapped, Esc closes and focus returns to the button, all built in).
  * The header never animates.
  */
@@ -66,7 +66,7 @@ export function HeaderNav({
             aria-current={activeId === link.id ? "true" : undefined}
             className={cn(
               DESKTOP_LINK,
-              "after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:bg-amber after:transition-transform after:duration-300 aria-[current=true]:after:scale-x-100 motion-reduce:after:transition-none",
+              "after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:bg-signal after:transition-transform after:duration-300 aria-[current=true]:after:scale-x-100 motion-reduce:after:transition-none",
             )}
           >
             {link.label}
@@ -76,7 +76,7 @@ export function HeaderNav({
 
       <div className="hidden items-center gap-5 lg:flex">
         <LanguageSwitcher label={languageLabel} className="text-nav text-bone/80" />
-        <Link href="/#contact" className={buttonVariants({ variant: "amber" })}>
+        <Link href="/#contact" className={buttonVariants({ variant: "signal" })}>
           {quote}
           <ArrowIcon />
         </Link>
@@ -128,7 +128,7 @@ export function HeaderNav({
             <Link
               href="/#contact"
               onClick={handleClose}
-              className={buttonVariants({ variant: "amber", size: "lg" })}
+              className={buttonVariants({ variant: "signal", size: "lg" })}
             >
               {quote}
               <ArrowIcon />

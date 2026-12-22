@@ -8,7 +8,7 @@ type EyebrowProps = ComponentProps<"div"> & {
   as?: "div" | "h2";
 };
 
-/** Small label above a heading, led by an amber rule. A label, not body text, so it is not a <p>. */
+/** Small label above a heading, led by a signal rule. A label, not body text, so it is not a <p>. */
 export function Eyebrow({
   className,
   tone = "dark",
@@ -25,7 +25,7 @@ export function Eyebrow({
       )}
       {...props}
     >
-      <span aria-hidden="true" className="h-0.5 w-8 shrink-0 bg-amber" />
+      <span aria-hidden="true" className="h-0.5 w-8 shrink-0 bg-signal" />
       {children}
     </Tag>
   );

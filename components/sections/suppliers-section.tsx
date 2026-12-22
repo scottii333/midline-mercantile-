@@ -16,7 +16,7 @@ function SupplierRow({ isCopy = false }: { isCopy?: boolean }) {
       {COMPANY.suppliers.map((name) => (
         <li key={name} className="flex items-center gap-10">
           <span className={NAME}>{name}</span>
-          <span aria-hidden="true" className="size-3 shrink-0 bg-amber" />
+          <span aria-hidden="true" className="size-3 shrink-0 bg-signal" />
         </li>
       ))}
     </ul>
