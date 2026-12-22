@@ -44,6 +44,7 @@ All facts live in `content/` (typed TS) and `lib/site-config.ts`. Components rea
 - Activities: construction equipment, truck trading, gypsum board production lines, glass production lines.
 - Suppliers: Zoomlion, XCMG, Sinotruk, Jingxin Machinery, East Glass Machinery. Show as plain text names, never their logos (trademarks).
 - Figures: 13+ projects completed, 35 colleagues.
+- Legal name "Midline Mercantile FZE", as printed on the owner's logo (`COMPANY.legalName`). The free zone and licence number stay unconfirmed.
 
 **Unconfirmed — use `// TODO(confirm):` and do not publish:**
 
@@ -119,7 +120,8 @@ tests/e2e/               Playwright specs
 
 - **Image-led.** Real-looking photography carries every section. Icons are for UI controls only, no emoji, inline SVG with `aria-hidden`. Every image goes through `next/image` with width/height or `fill`, AVIF/WebP, and a real `alt` (no keyword stuffing, `alt=""` if decorative).
 - **No template look.** No "hero + three cards + footer". Every section has its own layout idea and one simple, distinct motion (sticky photo story, horizontal scroll, pinned counters, parallax band, word scrub). If a section could belong to any other site, redo it.
-- Palette: ink navy, bone, signal amber (tokens in `globals.css`). Large scale contrast, hairline dividers, calm and industrial, not playful.
+- Palette from the logo: deep navy (`ink`), cool light neutrals (`bone`), signal blue (`signal`), silver-slate (`steel`); tokens in `globals.css`. Large scale contrast, hairline dividers, calm and industrial, not playful.
+- **Logo:** the owner's artwork is `design/logo-master.png`. Web, favicon, Apple and manifest icons are derived from it (`public/images/logo.webp`, `icon-192.png`, `icon-512.png`, `app/icon.png`, `app/apple-icon.png`). Never redraw or recolour it. Pages show the round logo through `SiteLogo` (header) and the footer; `proxy.ts` must exclude every root icon file by exact name.
 - Every interactive element has hover, `focus-visible`, active and disabled states. No dead CTAs, no `href="#"`. One arrow icon everywhere (`ArrowIcon`).
 - SPA feel: sticky header with anchor links, active-section highlight and smooth anchor scroll (CSS `scroll-behavior`). Never hijack native scroll.
 
