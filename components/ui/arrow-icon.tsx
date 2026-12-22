@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -10,8 +10,8 @@ const BADGE_TONES = {
 } as const;
 
 type ArrowIconProps = {
-  /** `right` for links inside the site, `up-right` for links that open another site. */
-  direction?: "right" | "up-right";
+  /** `right` for links inside the site, `up-right` for links that open another site, `up` for back to top. */
+  direction?: "right" | "up-right" | "up";
   /** `badge` puts the arrow in a filled circle; `plain` is the bare arrow, for buttons with their own fill. */
   variant?: "plain" | "badge";
   tone?: keyof typeof BADGE_TONES;
@@ -25,7 +25,7 @@ export function ArrowIcon({
   tone = "signal",
   className,
 }: ArrowIconProps) {
-  const Icon = direction === "up-right" ? ArrowUpRight : ArrowRight;
+  const Icon = { right: ArrowRight, "up-right": ArrowUpRight, up: ArrowUp }[direction];
   const icon = (
     <Icon
       aria-hidden="true"
