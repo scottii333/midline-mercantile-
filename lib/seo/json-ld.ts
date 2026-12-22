@@ -11,8 +11,10 @@ export function organizationJsonLd(): JsonLd {
     "@type": "Organization",
     "@id": `${SITE.url}/#organization`,
     name: COMPANY.name.en,
+    legalName: COMPANY.legalName.en,
     alternateName: COMPANY.name.ar,
     url: SITE.url,
+    logo: `${SITE.url}${SITE.logoPng.large}`,
     description: HOME_META.en.description,
     knowsAbout: [
       "Construction equipment",

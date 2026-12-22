@@ -14,6 +14,8 @@ describe("json-ld", () => {
     const data = organizationJsonLd();
 
     expect(data["@type"]).toBe("Organization");
+    expect(data.legalName).toBe("Midline Mercantile FZE");
+    expect(data.logo).toMatch(/^https:\/\/midlinemercantile\.com\/images\/.+\.png$/);
     expect(data).not.toHaveProperty("address");
     expect(data).not.toHaveProperty("telephone");
     expect(data).not.toHaveProperty("foundingDate");
