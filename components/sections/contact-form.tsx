@@ -15,7 +15,7 @@ type Text = (typeof CONTACT)["en"];
 const IDLE: EnquiryState = { status: "idle" };
 
 const CONTROL =
-  "block min-h-12 w-full border-2 border-bone/40 bg-transparent px-4 py-3 text-field text-bone transition-colors hover:border-bone/70 focus:border-signal focus:outline-none aria-invalid:border-signal-soft";
+  "block min-h-12 w-full rounded-field border border-field-border bg-bone px-4 py-3 text-field text-ink placeholder:text-slate-mute transition-[border-color,background-color,box-shadow] hover:border-signal-deep focus:border-signal-deep focus:bg-paper focus:ring-4 focus:ring-signal-deep/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-error aria-invalid:ring-4 aria-invalid:ring-error/15 disabled:opacity-50";
 
 type FieldProps = {
   name: string;
@@ -32,11 +32,11 @@ function Field({ name, label, hint, error, children }: FieldProps) {
     <div>
       <label htmlFor={id} className="mb-2 flex items-baseline gap-2 text-nav font-semibold">
         {label}
-        {hint ? <span className="font-normal text-bone/70">({hint})</span> : null}
+        {hint ? <span className="font-normal text-slate-mute">({hint})</span> : null}
       </label>
       {children({ id, describedBy: error ? errorId : undefined, isInvalid: Boolean(error) })}
       {error ? (
-        <p id={errorId} className="mt-2 text-nav text-signal-soft">
+        <p id={errorId} className="mt-2 text-nav text-error">
           {error}
         </p>
       ) : null}
@@ -52,7 +52,10 @@ export function ContactForm({ text }: { text: Text }) {
 
   if (state.status === "success") {
     return (
-      <p role="status" className="border-2 border-signal p-6 text-title font-semibold">
+      <p
+        role="status"
+        className="rounded-card border border-signal-deep bg-mist p-6 text-title font-semibold text-ink"
+      >
         {text.success}
       </p>
     );
@@ -174,11 +177,17 @@ export function ContactForm({ text }: { text: Text }) {
       </div>
 
       <div className="sm:col-span-2">
-        <Button type="submit" size="lg" disabled={isPending} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          size="lg"
+          variant="brand"
+          disabled={isPending}
+          className="w-full sm:w-auto"
+        >
           {isPending ? text.sending : text.submit}
           <ArrowIcon />
         </Button>
-        <p role="alert" className="mt-4 min-h-6 text-nav text-signal-soft">
+        <p role="alert" className="mt-4 min-h-6 text-nav text-error">
           {state.status === "unavailable" ? text.errors.unavailable : null}
         </p>
       </div>
