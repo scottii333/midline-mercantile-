@@ -124,6 +124,7 @@ tests/e2e/               Playwright specs
 - Palette is sampled from the logo (indigo `ink`/`night`/`deep`, `signal` cyan-blue, `signal-deep`, silver `steel`/`sand`, cool `bone`/`paper`); tokens in `globals.css`. Re-measure from `design/logo-master.png`, never eyeball. Large scale contrast, hairline dividers, calm and industrial, not playful.
 - **Logo:** the owner's artwork is `design/logo-master.png`. The site shows the vector trace `public/images/logo.svg` (layered paths with real gradients); favicon, Apple and manifest icons are PNGs cut from the master. Never redraw or recolour it. The header is paper (the logo's own ground) with a two-line lockup and a navy-to-blue edge; `brandLines()` builds the lockup. `proxy.ts` must exclude every root icon file by exact name.
 - Never give a colour token the same name as a text-size token: `text-field` is both, and the colour wins silently.
+- **Form controls are ours, never the browser's:** use `Input` and `Textarea` (`components/ui/input.tsx`) and `Select` (`components/ui/select.tsx`, Base UI). The select popup opens under the field and flips above it when there is no room; never use a native `<select>`.
 - Every interactive element has hover, `focus-visible`, active and disabled states. No dead CTAs, no `href="#"`. One arrow icon everywhere (`ArrowIcon`).
 - SPA feel: sticky header with anchor links, active-section highlight and smooth anchor scroll (CSS `scroll-behavior`). Never hijack native scroll.
 
