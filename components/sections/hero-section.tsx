@@ -25,7 +25,7 @@ export async function HeroSection() {
   const text = HERO[locale];
   const photo = PHOTOS.hero;
   return (
-    <HeroMotion className="on-dark relative isolate flex min-h-dvh flex-col justify-end overflow-hidden rounded-b-band bg-night text-bone">
+    <HeroMotion className="on-dark relative isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-night text-bone">
       <div data-bleed className="absolute inset-0 -z-10">
         <div data-hero-image-drift className="absolute inset-x-0 -inset-y-[8%]">
           <div data-hero-image className="absolute inset-0">

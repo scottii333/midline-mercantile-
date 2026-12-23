@@ -16,7 +16,7 @@ export async function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="on-dark relative isolate overflow-hidden rounded-t-band bg-linear-to-b from-night via-dusk to-tide py-20 text-bone lg:py-32"
+      className="on-dark relative isolate overflow-hidden bg-linear-to-b from-night via-dusk to-tide py-20 text-bone lg:py-32"
     >
       <div
         aria-hidden="true"

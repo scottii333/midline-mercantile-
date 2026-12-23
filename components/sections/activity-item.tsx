@@ -23,7 +23,7 @@ export function ActivityItem({ activity, index, photo, locale }: ActivityItemPro
     >
       <span
         aria-hidden="true"
-        className="absolute start-0 top-10 hidden size-8 place-items-center rounded-full border-2 border-signal-deep bg-bone text-eyebrow font-semibold text-signal-deep group-first/item:top-0 lg:grid"
+        className="absolute start-0 top-10 hidden size-8 place-items-center rounded-chip border-2 border-signal-deep bg-bone text-eyebrow font-semibold text-signal-deep group-first/item:top-0 lg:grid"
       >
         {String(index + 1).padStart(2, "0")}
       </span>

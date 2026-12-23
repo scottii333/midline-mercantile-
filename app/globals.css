@@ -136,6 +136,19 @@
   --ring: var(--color-signal-deep);
 }
 
+/*
+ * Sections alternate: one has square edges with round parts (pills, round cards and photos), the
+ * next is a rounded sheet whose parts are all square. A sheet adds `shape-sharp`, which squares
+ * every radius token inside it, so no component needs to know which kind of section it is in.
+ */
+.shape-sharp {
+  --radius-chip: 0;
+  --radius-button: 0;
+  --radius-field: 0;
+  --radius-photo: 0;
+  --radius-card: 0;
+}
+
 /* Add to every dark section so keyboard focus stays visible on it. */
 .on-dark {
   --ring: var(--color-signal-soft);

@@ -19,7 +19,7 @@ function SupplierRow({ isCopy = false }: { isCopy?: boolean }) {
           <span className={PILL}>{name}</span>
           <span
             aria-hidden="true"
-            className="size-3 shrink-0 rounded-full bg-signal ring-4 ring-mist"
+            className="size-3 shrink-0 rounded-chip bg-signal ring-4 ring-mist"
           />
         </li>
       ))}
@@ -35,46 +35,44 @@ export async function SuppliersSection() {
   const locale = await getLocale();
   const { eyebrow, title, note } = SUPPLIERS[locale];
   return (
-    <section
-      id="suppliers"
-      aria-labelledby="suppliers-title"
-      className="relative isolate overflow-hidden bg-linear-to-b from-mist to-bone py-20 lg:py-32"
-    >
-      <div aria-hidden="true" className="absolute inset-0 -z-10 hex-field-light opacity-15" />
-      <Reveal>
-        <Container>
-          <div data-reveal className="max-w-3xl">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 id="suppliers-title" className="mt-4 text-headline font-semibold text-balance">
-              {title}
-            </h2>
-            <p className="mt-4 text-lede text-slate-mute">{note}</p>
-          </div>
-          <div
-            data-reveal="rise"
-            className="mt-12 overflow-hidden mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] py-6 lg:mt-16"
-            dir="ltr"
-          >
-            <div className="relative flex w-max animate-marquee hover:paused motion-reduce:hidden">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-linear-to-r from-silver via-signal to-silver"
-              />
-              <SupplierRow />
-              <SupplierRow isCopy />
+    <section id="suppliers" aria-labelledby="suppliers-title" className="bg-bone px-3 py-3 lg:px-8">
+      <div className="shape-sharp relative isolate overflow-hidden rounded-band bg-linear-to-b from-mist to-paper py-20 lg:py-32">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 hex-field-light opacity-15" />
+        <Reveal>
+          <Container>
+            <div data-reveal className="max-w-3xl">
+              <Eyebrow>{eyebrow}</Eyebrow>
+              <h2 id="suppliers-title" className="mt-4 text-headline font-semibold text-balance">
+                {title}
+              </h2>
+              <p className="mt-4 text-lede text-slate-mute">{note}</p>
             </div>
-            <div className="hidden motion-reduce:block">
-              <ul className="flex flex-wrap gap-4">
-                {COMPANY.suppliers.map((name) => (
-                  <li key={name} className={PILL}>
-                    {name}
-                  </li>
-                ))}
-              </ul>
+            <div
+              data-reveal="rise"
+              className="mt-12 overflow-hidden mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] py-6 lg:mt-16"
+              dir="ltr"
+            >
+              <div className="relative flex w-max animate-marquee hover:paused motion-reduce:hidden">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-linear-to-r from-silver via-signal to-silver"
+                />
+                <SupplierRow />
+                <SupplierRow isCopy />
+              </div>
+              <div className="hidden motion-reduce:block">
+                <ul className="flex flex-wrap gap-4">
+                  {COMPANY.suppliers.map((name) => (
+                    <li key={name} className={PILL}>
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        </Container>
-      </Reveal>
+          </Container>
+        </Reveal>
+      </div>
     </section>
   );
 }

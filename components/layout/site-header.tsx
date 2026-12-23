@@ -11,7 +11,7 @@ export async function SiteHeader() {
   const ui = UI[locale];
   const name = COMPANY.name[locale];
   return (
-    <header className="fixed inset-x-0 top-0 z-40 overflow-hidden rounded-b-header bg-paper/95 text-ink backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 bg-paper/95 text-ink backdrop-blur-md">
       <div className="mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8">
         <HeaderNav
           lines={brandLines(name, COMPANY.legalName[locale])}

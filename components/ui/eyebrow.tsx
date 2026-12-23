@@ -8,7 +8,7 @@ type EyebrowProps = ComponentProps<"div"> & {
   as?: "div" | "h2";
 };
 
-/** Small label above a heading, led by a signal rule. A label, not body text, so it is not a <p>. */
+/** Small label above a heading, led by a signal rule. A pill in round sections, a square tag in sharp ones. A label, not body text, so it is not a <p>. */
 export function Eyebrow({
   className,
   tone = "dark",
@@ -19,8 +19,10 @@ export function Eyebrow({
   return (
     <Tag
       className={cn(
-        "flex items-center gap-3 text-eyebrow font-semibold uppercase",
-        tone === "dark" ? "text-slate-mute" : "text-signal-soft",
+        "inline-flex w-fit items-center gap-3 rounded-chip border px-4 py-1.5 text-eyebrow font-semibold uppercase",
+        tone === "dark"
+          ? "border-silver bg-mist text-slate-mute"
+          : "border-bone/30 bg-bone/10 text-signal-soft",
         className,
       )}
       {...props}

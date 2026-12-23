@@ -12,7 +12,6 @@ import { Link } from "@/components/ui/link";
 import type { NavLink } from "@/content/ui";
 import type { BrandLines } from "@/lib/brand";
 import { useActiveSection } from "@/hooks/use-active-section";
-import { cn } from "@/lib/utils";
 
 type HeaderNavProps = {
   lines: BrandLines;
@@ -26,10 +25,10 @@ type HeaderNavProps = {
 };
 
 const DESKTOP_LINK =
-  "relative inline-flex min-h-12 items-center px-3 text-nav text-ink/75 transition-colors hover:text-signal-deep aria-[current=true]:text-ink";
+  "inline-flex min-h-12 items-center rounded-chip px-4 text-nav text-ink/75 transition-colors hover:bg-mist hover:text-signal-deep aria-[current=true]:bg-mist aria-[current=true]:text-ink";
 
 /**
- * Header bar. Desktop: anchor links with the current section underlined in blue. Mobile: a native
+ * Header bar. Desktop: anchor links with the current section in a pill. Mobile: a native
  * <dialog> menu (focus is trapped, Esc closes and focus returns to the button, all built in).
  * The header never animates.
  */
@@ -66,10 +65,7 @@ export function HeaderNav({
             key={link.id}
             href={`/#${link.id}`}
             aria-current={activeId === link.id ? "true" : undefined}
-            className={cn(
-              DESKTOP_LINK,
-              "after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:bg-signal-deep after:transition-transform after:duration-300 aria-[current=true]:after:scale-x-100 motion-reduce:after:transition-none",
-            )}
+            className={DESKTOP_LINK}
           >
             {link.label}
           </Link>

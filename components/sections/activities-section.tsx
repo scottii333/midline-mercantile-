@@ -23,32 +23,38 @@ export async function ActivitiesSection() {
     image: ACTIVITY_PHOTOS[item.id].image,
   }));
   return (
-    <section id="activities" aria-labelledby="activities-title" className="bg-bone py-20 lg:py-32">
-      <Reveal>
-        <Container>
-          <div data-reveal>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 id="activities-title" className="mt-4 text-headline font-semibold">
-              {title}
-            </h2>
-          </div>
-          <div className="mt-12 lg:mt-20">
-            <ActivityStory frames={frames}>
-              <ol>
-                {items.map((activity, index) => (
-                  <ActivityItem
-                    key={activity.id}
-                    activity={activity}
-                    index={index}
-                    photo={ACTIVITY_PHOTOS[activity.id]}
-                    locale={locale}
-                  />
-                ))}
-              </ol>
-            </ActivityStory>
-          </div>
-        </Container>
-      </Reveal>
+    <section
+      id="activities"
+      aria-labelledby="activities-title"
+      className="bg-sand px-3 py-3 lg:px-8"
+    >
+      <div className="shape-sharp rounded-band bg-paper py-20 lg:py-32">
+        <Reveal>
+          <Container>
+            <div data-reveal>
+              <Eyebrow>{eyebrow}</Eyebrow>
+              <h2 id="activities-title" className="mt-4 text-headline font-semibold">
+                {title}
+              </h2>
+            </div>
+            <div className="mt-12 lg:mt-20">
+              <ActivityStory frames={frames}>
+                <ol>
+                  {items.map((activity, index) => (
+                    <ActivityItem
+                      key={activity.id}
+                      activity={activity}
+                      index={index}
+                      photo={ACTIVITY_PHOTOS[activity.id]}
+                      locale={locale}
+                    />
+                  ))}
+                </ol>
+              </ActivityStory>
+            </div>
+          </Container>
+        </Reveal>
+      </div>
     </section>
   );
 }
