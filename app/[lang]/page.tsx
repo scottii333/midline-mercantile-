@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { PageFrame } from "@/components/layout/page-frame";
 import { AboutSection } from "@/components/sections/about-section";
 import { ActivitiesSection } from "@/components/sections/activities-section";
 import { ContactSection } from "@/components/sections/contact-section";
@@ -30,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** One long page: each section has its own anchor id for the header links. */
 export default function HomePage() {
   return (
-    <PageFrame>
+    <>
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
       <HeroSection />
@@ -40,6 +39,6 @@ export default function HomePage() {
       <WhySection />
       <AboutSection />
       <ContactSection />
-    </PageFrame>
+    </>
   );
 }

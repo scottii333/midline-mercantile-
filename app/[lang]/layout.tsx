@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 
+import { PageFrame } from "@/components/layout/page-frame";
 import { WelcomeScreen } from "@/components/layout/welcome-screen";
 import { COMPANY } from "@/content/company";
 import { HOME_META } from "@/content/home";
@@ -70,7 +71,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         >
           {UI[locale].skipToContent}
         </a>
-        {children}
+        <PageFrame>{children}</PageFrame>
       </body>
     </html>
   );
