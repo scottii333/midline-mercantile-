@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 
+import { WelcomeScreen } from "@/components/layout/welcome-screen";
 import { COMPANY } from "@/content/company";
 import { HOME_META } from "@/content/home";
 import { UI } from "@/content/ui";
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       {/* Browser extensions add attributes to <body> before React hydrates; this silences only that. */}
       <body className="min-h-dvh" suppressHydrationWarning>
+        <WelcomeScreen />
         <a
           href="#main"
           className="sr-only z-50 bg-bone text-ink focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:px-4 focus:py-3"

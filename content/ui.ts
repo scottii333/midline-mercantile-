@@ -23,6 +23,8 @@ export const UI: Localized<{
   errorTitle: string;
   errorLine: string;
   retry: string;
+  pauseMotion: string;
+  playMotion: string;
 }> = {
   en: {
     skipToContent: "Skip to content",
@@ -47,6 +49,8 @@ export const UI: Localized<{
     errorTitle: "Something went wrong",
     errorLine: "Please try again.",
     retry: "Try again",
+    pauseMotion: "Pause motion",
+    playMotion: "Play motion",
   },
   ar: {
     skipToContent: "تخطَّ إلى المحتوى",
@@ -71,6 +75,8 @@ export const UI: Localized<{
     errorTitle: "حدث خطأ ما",
     errorLine: "يُرجى المحاولة مرة أخرى.",
     retry: "أعد المحاولة",
+    pauseMotion: "إيقاف الحركة",
+    playMotion: "تشغيل الحركة",
   },
 };
 

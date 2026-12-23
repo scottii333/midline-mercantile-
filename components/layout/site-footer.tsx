@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { CurrentYear } from "@/components/layout/current-year";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { MotionToggle } from "@/components/layout/motion-toggle";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
@@ -45,6 +46,9 @@ export async function SiteFooter() {
             <span className="absolute start-0 top-0 size-3 rounded-full bg-signal" />
             <span className="absolute start-1/3 top-0 size-3 rounded-full bg-signal/70" />
             <span className="absolute start-2/3 top-0 size-3 rounded-full bg-signal/40" />
+            <span className="absolute inset-x-0 top-0 h-3 overflow-hidden motion-reduce:hidden rtl:-scale-x-100">
+              <span className="absolute top-0 h-3 w-1/4 animate-rule-pulse bg-linear-to-r from-transparent via-signal-soft to-transparent" />
+            </span>
           </div>
           <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <nav aria-label={ui.footerNavLabel} className="flex flex-wrap gap-3">
@@ -57,7 +61,14 @@ export async function SiteFooter() {
                 {ui.privacy}
               </Link>
             </nav>
-            <LanguageSwitcher label={ui.footerLanguageLabel} className="text-nav text-bone/85" />
+            <div className="flex flex-wrap items-center gap-6">
+              <MotionToggle
+                pauseLabel={ui.pauseMotion}
+                playLabel={ui.playMotion}
+                className={LINK}
+              />
+              <LanguageSwitcher label={ui.footerLanguageLabel} className="text-nav text-bone/85" />
+            </div>
           </div>
           <p className="mt-8 text-base text-bone/75">
             ©{" "}

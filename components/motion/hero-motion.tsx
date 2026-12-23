@@ -3,6 +3,7 @@
 import { useRef, type ReactNode } from "react";
 
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { welcomeDelay } from "@/lib/welcome";
 import { cn } from "@/lib/utils";
 
 const HERO = {
@@ -43,7 +44,10 @@ export function HeroMotion({ children, className }: HeroMotionProps) {
         const split = SplitText.create("[data-hero-title]", { type: "words" });
         gsap.set(split.words, { display: "inline-block" });
 
-        const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+        const timeline = gsap.timeline({
+          delay: welcomeDelay(),
+          defaults: { ease: "power3.out" },
+        });
         timeline
           .from("[data-hero-image]", { scale: HERO.imageScale, duration: HERO.imageDuration }, 0)
           .from(

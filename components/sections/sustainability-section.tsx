@@ -4,6 +4,7 @@ import { ParallaxMedia } from "@/components/motion/parallax-media";
 import { WordScrub } from "@/components/motion/word-scrub";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { FloatingHexes } from "@/components/ui/floating-hexes";
 import { PHOTOS } from "@/content/media";
 import { SUSTAINABILITY } from "@/content/home";
 import { getLocale } from "@/lib/i18n/locale";
@@ -35,6 +36,7 @@ export async function SustainabilitySection() {
         className="absolute inset-0 -z-10 bg-linear-to-br from-night/90 via-deep/65 to-signal-deep/35"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 hex-field opacity-15" />
+      <FloatingHexes />
       <Container>
         <Eyebrow as="h2" id="sustainability-title" tone="light">
           {eyebrow}

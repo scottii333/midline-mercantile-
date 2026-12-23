@@ -6,6 +6,7 @@ import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { FloatingHexes } from "@/components/ui/floating-hexes";
 import { Link } from "@/components/ui/link";
 import { COMPANY } from "@/content/company";
 import { HERO } from "@/content/home";
@@ -43,6 +44,7 @@ export async function HeroSection() {
         <div className="absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/20" />
         <div aria-hidden="true" className="absolute inset-0 hex-field opacity-20" />
       </div>
+      <FloatingHexes />
 
       <Container className="pt-32 pb-8 lg:pb-12">
         <Eyebrow tone="light" data-hero-rise>

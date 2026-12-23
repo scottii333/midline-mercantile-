@@ -60,6 +60,7 @@ export async function AboutSection() {
                     aria-hidden="true"
                     className="relative size-16 shrink-0 before:absolute before:end-full before:top-1/2 before:h-0.5 before:w-4 before:bg-signal-deep/40"
                   >
+                    <span className="absolute inset-0 animate-ping-ring rounded-full border-2 border-signal-deep motion-reduce:hidden" />
                     <Image
                       src={SITE.logo}
                       alt=""
