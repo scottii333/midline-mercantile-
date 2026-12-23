@@ -20,6 +20,11 @@ export const COMPANY = {
     name: { en: "Midline Investment", ar: "ميدلاين للاستثمار" } satisfies Localized<string>,
     url: "https://midline-investment.com",
   },
+  /**
+   * Where visitors write when the form cannot send. TODO(confirm): the owner has not given the
+   * address yet; the error dialog leaves the email out while this is undefined.
+   */
+  enquiryEmail: undefined as string | undefined,
   /** Supplier makers, shown as plain names. Never their logos (trademarks). */
   suppliers: ["Zoomlion", "XCMG", "Sinotruk", "Jingxin Machinery", "East Glass Machinery"],
   figures: { activities: 4, suppliers: 5, projects: 13, colleagues: 35 },

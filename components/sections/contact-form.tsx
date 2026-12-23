@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
 import { submitEnquiry, type EnquiryState } from "@/app/[lang]/actions";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
@@ -13,6 +13,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { EnquiryErrorDialog } from "@/components/sections/enquiry-error-dialog";
+import { COMPANY } from "@/content/company";
 import { INTERESTS, type EnquiryField } from "@/lib/enquiry/validation";
 import type { CONTACT } from "@/content/ui";
 
@@ -50,6 +52,9 @@ function Field({ name, label, hint, error, children }: FieldProps) {
 /** The quote form. Checked again on the server; the honeypot catches bots. */
 export function ContactForm({ text }: { text: Text }) {
   const [state, formAction, isPending] = useActionState(submitEnquiry, IDLE);
+  // Each failed send returns a new state object, so the dialog opens again on every failure.
+  const [dismissed, setDismissed] = useState<EnquiryState | null>(null);
+  const isErrorOpen = state.status === "unavailable" && dismissed !== state;
   const interestItems = INTERESTS.map((interest) => ({
     value: interest,
     label: text.interests[interest],
@@ -170,10 +175,13 @@ export function ContactForm({ text }: { text: Text }) {
           {isPending ? text.sending : text.submit}
           <ArrowIcon />
         </Button>
-        <p role="alert" className="mt-4 min-h-6 text-nav text-error">
-          {state.status === "unavailable" ? text.errors.unavailable : null}
-        </p>
       </div>
+      <EnquiryErrorDialog
+        text={text.errorDialog}
+        email={COMPANY.enquiryEmail}
+        isOpen={isErrorOpen}
+        onClose={() => setDismissed(state)}
+      />
     </form>
   );
 }

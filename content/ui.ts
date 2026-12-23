@@ -103,8 +103,8 @@ export const CONTACT: Localized<{
     email: string;
     message: string;
     interest: string;
-    unavailable: string;
   };
+  errorDialog: { title: string; line: string; lineWithEmail: string; close: string };
 }> = {
   en: {
     eyebrow: "Request a quote",
@@ -135,7 +135,12 @@ export const CONTACT: Localized<{
       email: "Enter a valid email.",
       message: "Tell us what you need.",
       interest: "Choose one option.",
-      unavailable: "We could not send this. Please try again later.",
+    },
+    errorDialog: {
+      title: "Request not sent",
+      line: "Our server has a problem. Please try again later.",
+      lineWithEmail: "Our server has a problem. Please email us instead.",
+      close: "Close",
     },
   },
   ar: {
@@ -167,7 +172,12 @@ export const CONTACT: Localized<{
       email: "أدخل بريدًا إلكترونيًا صحيحًا.",
       message: "أخبرنا بما تحتاجه.",
       interest: "اختر خيارًا واحدًا.",
-      unavailable: "تعذّر الإرسال. يُرجى المحاولة لاحقًا.",
+    },
+    errorDialog: {
+      title: "لم يُرسل الطلب",
+      line: "يوجد خلل في الخادم. يُرجى المحاولة لاحقًا.",
+      lineWithEmail: "يوجد خلل في الخادم. يُرجى مراسلتنا بالبريد الإلكتروني.",
+      close: "إغلاق",
     },
   },
 };
