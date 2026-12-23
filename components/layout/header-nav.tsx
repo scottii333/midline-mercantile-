@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 
 import { HEADER_EDGE } from "@/components/layout/header-edge";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -24,13 +24,17 @@ type HeaderNavProps = {
   languageLabel: string;
 };
 
+/** Menu items slide up one after another when the dialog opens (delay is set by `--i`). */
+const MENU_STAGGER =
+  "translate-y-4 opacity-0 transition-[opacity,translate,color] duration-500 ease-out group-open:translate-y-0 group-open:opacity-100 group-open:delay-[calc(120ms+var(--i)*60ms)] starting:group-open:translate-y-4 starting:group-open:opacity-0";
+
 const DESKTOP_LINK =
   "inline-flex min-h-12 items-center rounded-chip px-4 text-nav text-ink/75 transition-colors hover:bg-mist hover:text-signal-deep aria-[current=true]:bg-mist aria-[current=true]:text-ink";
 
 /**
  * Header bar. Desktop: anchor links with the current section in a pill. Mobile: a native
  * <dialog> menu (focus is trapped, Esc closes and focus returns to the button, all built in).
- * The header never animates.
+ * The menu fades and slides in with its links staggered, using CSS only; reduced motion turns it off.
  */
 export function HeaderNav({
   lines,
@@ -96,7 +100,7 @@ export function HeaderNav({
         id="mobile-menu"
         aria-label={navLabel}
         onClose={() => setIsOpen(false)}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-dvw max-w-none bg-paper p-0 text-ink backdrop:bg-transparent"
+        className="group fixed inset-0 m-0 h-dvh max-h-none w-dvw max-w-none -translate-y-4 bg-paper p-0 text-ink opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-transparent open:translate-y-0 open:opacity-100 starting:open:-translate-y-4 starting:open:opacity-0"
       >
         <span aria-hidden="true" className={`absolute inset-x-0 top-16 h-0.5 ${HEADER_EDGE}`} />
         <div className="flex h-full flex-col px-4 sm:px-6">
@@ -112,18 +116,22 @@ export function HeaderNav({
             </button>
           </div>
           <nav aria-label={navLabel} className="mt-8 flex flex-col">
-            {links.map((link) => (
+            {links.map((link, index) => (
               <Link
                 key={link.id}
                 href={`/#${link.id}`}
                 onClick={handleClose}
-                className="flex min-h-16 items-center border-b border-sand text-title font-semibold text-ink hover:text-signal-deep"
+                style={{ "--i": index } as CSSProperties}
+                className={`${MENU_STAGGER} flex min-h-16 items-center border-b border-sand text-title font-semibold text-ink hover:text-signal-deep`}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-auto flex flex-col gap-6 pb-8">
+          <div
+            style={{ "--i": links.length } as CSSProperties}
+            className={`${MENU_STAGGER} mt-auto flex flex-col gap-6 pb-8`}
+          >
             <Link
               href="/#contact"
               onClick={handleClose}
