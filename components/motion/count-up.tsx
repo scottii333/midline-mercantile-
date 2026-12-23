@@ -3,11 +3,15 @@
 import { useRef } from "react";
 
 import { gsap, useGSAP } from "@/lib/gsap";
+import { welcomeDelay } from "@/lib/welcome";
 import { cn } from "@/lib/utils";
 
 const COUNT = {
-  /** Load mode (the hero): counts once as it comes into view. */
-  load: { duration: 1.6, ease: "power2.out", delay: 0.3, start: "top bottom" },
+  /**
+   * Load mode (the hero): counts once, starting as the facts plate fades in (1s into the hero
+   * timeline), after the welcome screen when there is one, so the count is seen, not missed.
+   */
+  load: { duration: 2.2, ease: "power2.out", delay: 1.1, start: "top bottom" },
   /** Scrub mode (everywhere else): the number follows the scroll, up and back down. */
   scrub: { start: "top 95%", end: "top 55%", scrub: 0.6 },
 } as const;
@@ -50,7 +54,7 @@ export function CountUp({ value, className, isScrubbed = true }: CountUpProps) {
             current: value,
             duration: COUNT.load.duration,
             ease: COUNT.load.ease,
-            delay: COUNT.load.delay,
+            delay: COUNT.load.delay + welcomeDelay(),
             onUpdate: write,
             scrollTrigger: { trigger: element, start: COUNT.load.start, once: true },
           });
