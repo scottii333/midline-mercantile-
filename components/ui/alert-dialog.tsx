@@ -19,7 +19,7 @@ function AlertDialogContent({ className, children, ...props }: AlertDialogPrimit
       <AlertDialogPrimitive.Viewport className="fixed inset-0 z-90 grid place-items-center overflow-y-auto p-4">
         <AlertDialogPrimitive.Popup
           className={cn(
-            "w-full max-w-md rounded-card border border-silver bg-paper p-6 text-ink shadow-lift transition-[opacity,transform] duration-300 ease-out outline-none data-ending-style:translate-y-3 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:translate-y-3 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none sm:p-8",
+            "w-full max-w-sm rounded-card border border-silver bg-paper p-6 text-center text-ink shadow-lift transition-[opacity,transform] duration-300 ease-out outline-none data-ending-style:translate-y-3 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:translate-y-3 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
             className,
           )}
           {...props}
@@ -34,7 +34,7 @@ function AlertDialogContent({ className, children, ...props }: AlertDialogPrimit
 function AlertDialogTitle({ className, ...props }: AlertDialogPrimitive.Title.Props) {
   return (
     <AlertDialogPrimitive.Title
-      className={cn("mt-5 text-title font-semibold text-balance", className)}
+      className={cn("mt-4 text-xl font-semibold text-balance", className)}
       {...props}
     />
   );
@@ -43,7 +43,7 @@ function AlertDialogTitle({ className, ...props }: AlertDialogPrimitive.Title.Pr
 function AlertDialogDescription({ className, ...props }: AlertDialogPrimitive.Description.Props) {
   return (
     <AlertDialogPrimitive.Description
-      className={cn("mt-3 text-lede text-slate-mute", className)}
+      className={cn("mt-2 text-base text-balance text-slate-mute", className)}
       {...props}
     />
   );
