@@ -105,7 +105,7 @@ export function HeaderNav({
         <span aria-hidden="true" className={`absolute inset-x-0 top-16 h-0.5 ${HEADER_EDGE}`} />
         <div className="flex h-full flex-col px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between">
-            <SiteLogo homeLabel={homeLabel} lines={lines} />
+            <SiteLogo homeLabel={homeLabel} lines={lines} onNavigate={handleClose} />
             <button
               type="button"
               onClick={handleClose}
