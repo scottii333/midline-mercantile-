@@ -90,6 +90,7 @@ export const CONTACT: Localized<{
     message: string;
   };
   interests: Record<EnquiryInterest, string>;
+  choose: string;
   optional: string;
   submit: string;
   sending: string;
@@ -121,6 +122,7 @@ export const CONTACT: Localized<{
       glass: "Glass line",
       other: "Something else",
     },
+    choose: "Select one",
     optional: "optional",
     submit: "Send request",
     sending: "Sending",
@@ -152,6 +154,7 @@ export const CONTACT: Localized<{
       glass: "خط الزجاج",
       other: "شيء آخر",
     },
+    choose: "اختر خيارًا",
     optional: "اختياري",
     submit: "أرسل الطلب",
     sending: "جارٍ الإرسال",
