@@ -15,6 +15,11 @@ export const COMPANY = {
     en: "Midline Mercantile FZE",
     ar: "ميدلاين التجارية FZE",
   } satisfies Localized<string>,
+  /** The sister company's own website (name and address from its site). */
+  group: {
+    name: { en: "Midline Investment", ar: "ميدلاين للاستثمار" } satisfies Localized<string>,
+    url: "https://midline-investment.com",
+  },
   /** Supplier makers, shown as plain names. Never their logos (trademarks). */
   suppliers: ["Zoomlion", "XCMG", "Sinotruk", "Jingxin Machinery", "East Glass Machinery"],
   figures: { activities: 4, suppliers: 5, projects: 13, colleagues: 35 },
