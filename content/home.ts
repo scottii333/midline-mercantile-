@@ -22,6 +22,7 @@ export const HERO: Localized<{
   primary: string;
   secondary: string;
   facts: { label: string; hasPlus?: boolean }[];
+  slides: { group: string; go: string; labels: string[] };
 }> = {
   en: {
     eyebrow: "Trading company",
@@ -35,6 +36,11 @@ export const HERO: Localized<{
       { label: "Projects completed", hasPlus: true },
       { label: "Colleagues" },
     ],
+    slides: {
+      group: "Hero photos",
+      go: "Show photo",
+      labels: ["Sites", "Equipment", "Trucks", "Gypsum", "Glass"],
+    },
   },
   ar: {
     eyebrow: "شركة تجارية",
@@ -48,6 +54,11 @@ export const HERO: Localized<{
       { label: "مشروعًا منجزًا", hasPlus: true },
       { label: "زملاء" },
     ],
+    slides: {
+      group: "صور الواجهة",
+      go: "عرض الصورة",
+      labels: ["المواقع", "المعدات", "الشاحنات", "الجبس", "الزجاج"],
+    },
   },
 };
 

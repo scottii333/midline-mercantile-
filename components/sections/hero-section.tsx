@@ -1,5 +1,6 @@
 import { HeroMotion } from "@/components/motion/hero-motion";
 import { CountUp } from "@/components/motion/count-up";
+import { HeroSlideStatus } from "@/components/motion/hero-slide-status";
 import { HeroSlides } from "@/components/motion/hero-slides";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { buttonVariants } from "@/components/ui/button";
@@ -70,9 +71,17 @@ export async function HeroSection() {
           </Link>
         </div>
 
+        <div data-hero-fade className="mt-10 lg:mt-12">
+          <HeroSlideStatus
+            labels={text.slides.labels}
+            groupLabel={text.slides.group}
+            goLabel={text.slides.go}
+          />
+        </div>
+
         <dl
           data-hero-fade
-          className="mt-12 grid grid-cols-2 overflow-hidden rounded-card border border-bone/25 bg-night/70 md:backdrop-blur-md lg:mt-16 lg:grid-cols-4 lg:rounded-full"
+          className="mt-6 grid grid-cols-2 overflow-hidden rounded-card border border-bone/25 bg-night/70 md:backdrop-blur-md lg:grid-cols-4 lg:rounded-full"
         >
           {text.facts.map((fact, index) => (
             <div

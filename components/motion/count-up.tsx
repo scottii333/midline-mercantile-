@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 
 const COUNT = {
   /**
-   * Load mode (the hero): counts once, starting as the facts plate fades in (1s into the hero
+   * Load mode (the hero): counts once, starting as the facts plate fades in (0.7s into the hero
    * timeline), after the welcome screen when there is one, so the count is seen, not missed.
    */
-  load: { duration: 2.2, ease: "power2.out", delay: 1.1, start: "top bottom" },
+  load: { duration: 1.6, ease: "power2.out", delay: 0.8, start: "top bottom" },
   /** Scrub mode (everywhere else): the number follows the scroll, up and back down. */
   scrub: { start: "top 95%", end: "top 55%", scrub: 0.6 },
 } as const;

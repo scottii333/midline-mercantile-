@@ -1,5 +1,5 @@
 /** How long the welcome screen covers the page before the hero starts, in milliseconds. */
-export const WELCOME_HERO_START_MS = 1300;
+export const WELCOME_HERO_START_MS = 900;
 
 /**
  * Seconds the hero should wait so it plays as the welcome screen parts. Zero when the screen is

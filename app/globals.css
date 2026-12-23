@@ -58,7 +58,7 @@
   --text-eyebrow: 0.75rem;
   --text-eyebrow--line-height: 1.4;
   --text-eyebrow--letter-spacing: 0.18em;
-  --text-field: 1.0625rem;
+  --text-field: 1rem;
   --text-field--line-height: 1.5;
 
   /* Partner marquee: the track holds two copies, so half its width is one seamless loop. */
@@ -76,7 +76,16 @@
       transform: translate3d(0, -28px, 0) rotate(14deg);
     }
   }
-  --animate-push-in: push-in 11s linear forwards;
+  --animate-slide-progress: slide-progress 5s linear forwards;
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  --animate-push-in: push-in 8s linear forwards;
   @keyframes push-in {
     to {
       transform: scale(1.1);
@@ -294,20 +303,20 @@
  * Welcome screen, on every full page load and refresh (client-side navigation does not replay it).
  * Pure CSS so it never waits for JavaScript and always clears itself: the logo and a midline draw,
  * then the two halves part along that line and the hero plays underneath.
- * Timings (seconds): line 0.2 to 1.2, core out at 1.15, curtains 1.25 to 2.05, gone at 2.1.
+ * Timings (seconds): line 0.1 to 0.8, core out at 0.8, curtains 0.9 to 1.5, gone at 1.55.
  */
 .welcome {
   position: fixed;
   inset: 0;
   z-index: 100;
-  animation: welcome-gone 0s linear 2.1s forwards;
+  animation: welcome-gone 0s linear 1.55s forwards;
 }
 .welcome-panel {
   position: absolute;
   inset-inline: 0;
   height: 50.5%;
   background: var(--color-night);
-  animation: welcome-part 0.8s var(--ease-power3-in-out) 1.25s forwards;
+  animation: welcome-part 0.6s var(--ease-power3-in-out) 0.9s forwards;
 }
 .welcome-panel-top {
   top: 0;
@@ -323,7 +332,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  animation: welcome-core-out 0.35s ease-in 1.15s forwards;
+  animation: welcome-core-out 0.25s ease-in 0.8s forwards;
 }
 .welcome-line {
   position: absolute;
@@ -334,7 +343,7 @@
   background: linear-gradient(to right, var(--color-signal), var(--color-signal-soft), transparent);
   transform: scaleX(0);
   transform-origin: 0 50%;
-  animation: welcome-draw 1s var(--ease-power3-in-out) 0.2s forwards;
+  animation: welcome-draw 0.7s var(--ease-power3-in-out) 0.1s forwards;
 }
 [dir="rtl"] .welcome-line {
   transform-origin: 100% 50%;
@@ -349,7 +358,7 @@
   border-radius: 9999px;
   box-shadow: 0 0 0 0.75rem var(--color-night);
   background: var(--color-night);
-  animation: welcome-pop 0.7s var(--ease-power3-out) both;
+  animation: welcome-pop 0.5s var(--ease-power3-out) both;
 }
 .welcome-orbit {
   position: absolute;
@@ -369,7 +378,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  animation: welcome-rise 0.7s var(--ease-power3-out) 0.35s both;
+  animation: welcome-rise 0.5s var(--ease-power3-out) 0.2s both;
 }
 @media (prefers-reduced-motion: reduce) {
   .welcome {

@@ -1,77 +1,69 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
+import { heroSlides, SLIDE_INTERVAL_MS } from "@/components/motion/hero-slide-store";
 import { cn } from "@/lib/utils";
 
 export type HeroSlide = { image: StaticImageData; alt: string };
 
-const SLIDES = {
-  /** Time each photo stays before the next one fades in. */
-  intervalMs: 6500,
-  /** Wait after the page has loaded before the other photos are fetched. */
-  warmupMs: 1500,
-} as const;
-
-type State = { active: number; previous: number | null };
+/** Wait after the page has loaded before the other photos are fetched. */
+const WARMUP_MS = 1500;
 
 /**
- * The hero photo, rotating through the activities with a crossfade and a slow push-in. Only the
- * first photo is in the page and it is the preloaded LCP image; the others are fetched after the
- * page has loaded, so they never compete with it. It stays on the first photo under reduced
- * motion and pauses in a hidden tab.
+ * The hero photo, rotating through the activities with a quick crossfade and a slow push-in. Only
+ * the first photo is in the page and it is the preloaded LCP image; the others are fetched after
+ * the page has loaded, so they never compete with it. It stays on the first photo under reduced
+ * motion and pauses in a hidden tab. `HeroSlideStatus` shows and controls where it is.
  */
 export function HeroSlides({ slides }: { slides: readonly HeroSlide[] }) {
-  const [state, setState] = useState<State>({ active: 0, previous: null });
-  const [isReady, setIsReady] = useState(false);
+  const { active, previous, isReady } = useSyncExternalStore(
+    heroSlides.subscribe,
+    heroSlides.getSnapshot,
+    heroSlides.getServerSnapshot,
+  );
 
   useEffect(() => {
+    heroSlides.reset(slides.length);
     if (slides.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let interval: ReturnType<typeof setInterval> | undefined;
     let warmup: ReturnType<typeof setTimeout> | undefined;
-
-    function tick() {
-      if (document.hidden) return;
-      setState((current) => ({
-        active: (current.active + 1) % slides.length,
-        previous: current.active,
-      }));
-    }
-
-    function start() {
-      setIsReady(true);
-      interval = setInterval(tick, SLIDES.intervalMs);
-    }
-
     function afterLoad() {
-      warmup = setTimeout(start, SLIDES.warmupMs);
+      warmup = setTimeout(heroSlides.makeReady, WARMUP_MS);
     }
-
     if (document.readyState === "complete") afterLoad();
     else window.addEventListener("load", afterLoad, { once: true });
 
     return () => {
       window.removeEventListener("load", afterLoad);
       clearTimeout(warmup);
-      clearInterval(interval);
     };
   }, [slides.length]);
+
+  // The timer starts over on every change, so a click gets a full turn before the next photo.
+  useEffect(() => {
+    if (!isReady) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) heroSlides.next();
+    }, SLIDE_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [isReady, active]);
 
   return (
     <>
       {slides.map((slide, index) => {
         if (index > 0 && !isReady) return null;
-        const isActive = index === state.active;
-        const isLeaving = index === state.previous;
+        const isActive = index === active;
+        const isLeaving = index === previous;
         return (
           <div
             key={slide.image.src}
             aria-hidden={!isActive}
             className={cn(
-              "absolute inset-0 transition-opacity duration-[1400ms] ease-in-out motion-reduce:transition-none",
+              "absolute inset-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none",
               isActive ? "opacity-100" : "opacity-0",
             )}
           >

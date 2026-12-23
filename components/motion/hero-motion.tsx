@@ -8,19 +8,19 @@ import { cn } from "@/lib/utils";
 
 const HERO = {
   imageScale: 1.12,
-  imageDuration: 1.6,
+  imageDuration: 1.1,
   /** Words of the headline rise one after another, never fading, so the text is always readable. */
   wordOffset: 56,
-  wordDuration: 1,
-  wordStagger: 0.08,
+  wordDuration: 0.7,
+  wordStagger: 0.055,
   riseOffset: 28,
-  riseDuration: 0.9,
-  riseStagger: 0.12,
+  riseDuration: 0.65,
+  riseStagger: 0.08,
   /** The buttons and the facts plate fade in as well; they are not the LCP element. */
   fadeOffset: 24,
-  fadeDuration: 0.9,
-  fadeStagger: 0.1,
-  cellStagger: 0.08,
+  fadeDuration: 0.6,
+  fadeStagger: 0.07,
+  cellStagger: 0.06,
   /** How far the photo drifts, as % of its height, over the hero's scroll. */
   drift: 8,
 } as const;
@@ -68,12 +68,12 @@ export function HeroMotion({ children, className }: HeroMotionProps) {
               duration: HERO.fadeDuration,
               stagger: HERO.fadeStagger,
             },
-            0.6,
+            0.4,
           )
           .from(
             "[data-hero-cell]",
-            { autoAlpha: 0, y: HERO.riseOffset, duration: 0.7, stagger: HERO.cellStagger },
-            1,
+            { autoAlpha: 0, y: HERO.riseOffset, duration: 0.5, stagger: HERO.cellStagger },
+            0.7,
           );
         gsap.to("[data-hero-image-drift]", {
           yPercent: HERO.drift,
