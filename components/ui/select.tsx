@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Search } from "lucide-react";
 
 import { FIELD_CONTROL } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils";
  * native select, and the chosen value still goes out with the form.
  */
 const Select = SelectPrimitive.Root;
+/** Wrap a `Select` in this, and give its content a `search`, to let people type to filter. */
+const SelectFilter = SelectPrimitive.FilterProvider;
 
 function SelectValue(props: SelectPrimitive.Value.Props) {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />;
@@ -24,7 +26,7 @@ function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigge
       data-slot="select-trigger"
       className={cn(
         FIELD_CONTROL,
-        "group flex items-center justify-between gap-3 text-start data-popup-open:border-signal-deep data-popup-open:bg-paper data-popup-open:ring-4 data-popup-open:ring-signal-deep/20",
+        "group flex items-center justify-between gap-2 text-start data-popup-open:border-signal-deep data-popup-open:bg-paper data-popup-open:ring-4 data-popup-open:ring-signal-deep/20",
         className,
       )}
       {...props}
@@ -34,7 +36,7 @@ function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigge
         render={
           <span
             aria-hidden="true"
-            className="grid size-7 shrink-0 place-items-center rounded-chip bg-mist text-signal-deep transition-transform duration-200 group-data-popup-open:rotate-180 motion-reduce:transition-none"
+            className="grid size-6 shrink-0 place-items-center rounded-chip bg-mist text-signal-deep transition-transform duration-200 group-data-popup-open:rotate-180 motion-reduce:transition-none"
           />
         }
       >
@@ -44,7 +46,14 @@ function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigge
   );
 }
 
-function SelectContent({ className, children, ...props }: SelectPrimitive.Popup.Props) {
+type SelectSearch = { label: string; placeholder: string; emptyText: string };
+
+function SelectContent({
+  className,
+  children,
+  search,
+  ...props
+}: SelectPrimitive.Popup.Props & { search?: SelectSearch }) {
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -58,12 +67,32 @@ function SelectContent({ className, children, ...props }: SelectPrimitive.Popup.
         <SelectPrimitive.Popup
           data-slot="select-content"
           className={cn(
-            "max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-card border border-silver bg-paper p-2 text-ink shadow-lift transition-[opacity,transform] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-2 data-[side=top]:data-starting-style:translate-y-2 motion-reduce:transition-none",
+            "flex max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) flex-col overflow-hidden rounded-card border border-silver bg-paper p-2 text-ink shadow-lift transition-[opacity,transform] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-2 data-[side=top]:data-starting-style:translate-y-2 motion-reduce:transition-none",
             className,
           )}
           {...props}
         >
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          {search ? (
+            <div className="relative mb-2 shrink-0">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute start-3.5 top-1/2 size-5 -translate-y-1/2 text-slate-mute"
+              />
+              <SelectPrimitive.Input
+                aria-label={search.label}
+                placeholder={search.placeholder}
+                className="min-h-11 w-full rounded-field border border-field-border bg-bone ps-11 pe-3.5 text-field text-ink outline-none placeholder:text-slate-mute focus:border-signal-deep focus:bg-paper focus:ring-4 focus:ring-signal-deep/20"
+              />
+            </div>
+          ) : null}
+          {search ? (
+            <SelectPrimitive.Empty className="px-4 py-3 text-field text-slate-mute">
+              {search.emptyText}
+            </SelectPrimitive.Empty>
+          ) : null}
+          <SelectPrimitive.List className="min-h-0 flex-1 overflow-y-auto outline-none">
+            {children}
+          </SelectPrimitive.List>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
@@ -75,12 +104,14 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-field px-4 text-field outline-none select-none data-highlighted:bg-mist data-highlighted:text-signal-deep data-selected:font-semibold data-disabled:pointer-events-none data-disabled:opacity-50",
+        "relative flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-field px-3.5 text-field outline-none select-none data-highlighted:bg-mist data-highlighted:text-signal-deep data-selected:font-semibold data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
       {...props}
     >
-      <SelectPrimitive.ItemText className="flex-1">{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText className="flex min-w-0 flex-1 items-center gap-3">
+        {children}
+      </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={<span aria-hidden="true" className="grid size-5 shrink-0 place-items-center" />}
       >
@@ -90,4 +121,4 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
   );
 }
 
-export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue };
+export { Select, SelectContent, SelectFilter, SelectItem, SelectTrigger, SelectValue };

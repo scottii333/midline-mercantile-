@@ -101,9 +101,12 @@ export const CONTACT: Localized<{
   errors: {
     name: string;
     email: string;
+    phone: string;
     message: string;
     interest: string;
   };
+  phoneField: { country: string; search: string; empty: string; placeholder: string };
+  whatsapp: { label: string; yes: string; no: string };
   errorDialog: { title: string; line: string; lineWithEmail: string; close: string };
 }> = {
   en: {
@@ -131,11 +134,19 @@ export const CONTACT: Localized<{
     sending: "Sending",
     success: "Thank you. We have your request.",
     errors: {
-      name: "Enter your name.",
+      name: "Enter your full name.",
       email: "Enter a valid email.",
-      message: "Tell us what you need.",
+      phone: "Enter a valid phone number.",
+      message: "Write at least 10 characters.",
       interest: "Choose one option.",
     },
+    phoneField: {
+      country: "Country code",
+      search: "Search country or code",
+      empty: "No country found",
+      placeholder: "Enter your number",
+    },
+    whatsapp: { label: "WhatsApp connected?", yes: "Yes", no: "No" },
     errorDialog: {
       title: "Request not sent",
       line: "Our server has a problem. Please try again later.",
@@ -168,11 +179,19 @@ export const CONTACT: Localized<{
     sending: "جارٍ الإرسال",
     success: "شكرًا لك. وصلنا طلبك.",
     errors: {
-      name: "أدخل اسمك.",
+      name: "أدخل اسمك الكامل.",
       email: "أدخل بريدًا إلكترونيًا صحيحًا.",
-      message: "أخبرنا بما تحتاجه.",
+      phone: "أدخل رقم هاتف صحيحًا.",
+      message: "اكتب 10 أحرف على الأقل.",
       interest: "اختر خيارًا واحدًا.",
     },
+    phoneField: {
+      country: "رمز الدولة",
+      search: "ابحث عن دولة أو رمز",
+      empty: "لا توجد دولة مطابقة",
+      placeholder: "أدخل رقمك",
+    },
+    whatsapp: { label: "متصل بواتساب؟", yes: "نعم", no: "لا" },
     errorDialog: {
       title: "لم يُرسل الطلب",
       line: "يوجد خلل في الخادم. يُرجى المحاولة لاحقًا.",

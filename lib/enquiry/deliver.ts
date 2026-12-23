@@ -16,7 +16,7 @@ function bodyOf(enquiry: Enquiry): string {
     `Name: ${enquiry.name}`,
     `Company: ${enquiry.company || "-"}`,
     `Email: ${enquiry.email}`,
-    `Phone: ${enquiry.phone || "-"}`,
+    `Phone: ${enquiry.phone ? `${enquiry.phone} (WhatsApp: ${enquiry.isWhatsapp ? "yes" : "no"})` : "-"}`,
     `Interested in: ${enquiry.interest}`,
     "",
     enquiry.message,
