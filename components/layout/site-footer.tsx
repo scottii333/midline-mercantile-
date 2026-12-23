@@ -12,7 +12,7 @@ import { getLocale } from "@/lib/i18n/locale";
 import { SITE } from "@/lib/site-config";
 
 const LINK =
-  "inline-flex min-h-12 items-center rounded-chip border border-line-dark px-5 text-nav text-bone/85 transition-colors hover:border-signal-soft hover:bg-deep hover:text-bone";
+  "inline-flex min-h-11 items-center rounded-chip border border-line-dark px-4 text-nav text-bone/85 transition-colors hover:border-signal-soft hover:bg-deep hover:text-bone";
 
 /** A rounded sheet of square parts that rises from the contact gradient, then a midline rule with nodes under a soft wordmark. */
 export async function SiteFooter() {

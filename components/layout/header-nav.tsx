@@ -29,7 +29,7 @@ const MENU_STAGGER =
   "translate-y-4 opacity-0 transition-[opacity,translate,color] duration-500 ease-out group-open:translate-y-0 group-open:opacity-100 group-open:delay-[calc(120ms+var(--i)*60ms)] starting:group-open:translate-y-4 starting:group-open:opacity-0";
 
 const DESKTOP_LINK =
-  "inline-flex min-h-12 items-center rounded-chip px-4 text-nav text-ink/75 transition-colors hover:bg-mist hover:text-signal-deep aria-[current=true]:bg-mist aria-[current=true]:text-ink";
+  "inline-flex min-h-11 items-center rounded-chip px-3.5 text-nav text-ink/75 transition-colors hover:bg-mist hover:text-signal-deep aria-[current=true]:bg-mist aria-[current=true]:text-ink";
 
 /**
  * Header bar. Desktop: anchor links with the current section in a pill. Mobile: a native

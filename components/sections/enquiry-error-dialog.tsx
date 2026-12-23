@@ -37,7 +37,7 @@ export function EnquiryErrorDialog({ text, email, isOpen, onClose }: EnquiryErro
           <a
             href={`mailto:${email}`}
             dir="ltr"
-            className="mt-5 flex min-h-12 items-center gap-3 rounded-field border border-silver bg-mist px-4 text-field font-semibold break-all text-signal-deep transition-colors hover:border-signal-deep hover:bg-sand"
+            className="mt-5 flex min-h-11 items-center gap-3 rounded-field border border-silver bg-mist px-3.5 text-field font-semibold break-all text-signal-deep transition-colors hover:border-signal-deep hover:bg-sand"
           >
             <Mail aria-hidden="true" className="size-5 shrink-0" />
             {email}

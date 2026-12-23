@@ -40,7 +40,7 @@ export function LanguageSwitcher({ label, className, linkClassName }: LanguageSw
               hrefLang={locale}
               lang={locale}
               className={cn(
-                "inline-flex min-h-12 min-w-12 items-center justify-center hover:underline",
+                "inline-flex min-h-11 min-w-11 items-center justify-center hover:underline",
                 linkClassName,
               )}
             >
