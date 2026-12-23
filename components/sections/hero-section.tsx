@@ -50,7 +50,7 @@ export async function HeroSection() {
         </Eyebrow>
         <h1
           id="hero-title"
-          data-hero-rise
+          data-hero-title
           className="mt-5 max-w-[14ch] text-display font-semibold text-balance"
         >
           {text.title}
@@ -58,7 +58,7 @@ export async function HeroSection() {
         <p data-hero-rise className="mt-6 max-w-[34ch] text-lede text-bone/85">
           {text.lede}
         </p>
-        <div data-hero-rise className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div data-hero-fade className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/#contact" className={buttonVariants({ variant: "signal", size: "lg" })}>
             {text.primary}
             <ArrowIcon />
@@ -75,6 +75,7 @@ export async function HeroSection() {
           {text.facts.map((fact, index) => (
             <div
               key={fact.label}
+              data-hero-cell
               className="border-bone/20 px-6 py-5 even:border-s nth-[n+3]:border-t lg:px-8 lg:not-first:border-s lg:nth-[n+3]:border-t-0"
             >
               <dd className="text-headline font-semibold">
