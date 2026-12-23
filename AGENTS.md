@@ -143,6 +143,8 @@ tests/e2e/               Playwright specs
 - **Every section animates in** through `<Reveal>` with `data-reveal` on its main blocks (2–6 per section), scrubbed to scroll. Numbers use `<CountUp>`; the server HTML holds the final number. Exceptions: header, nav, skip link, form inputs while typing, legal pages, reduced motion.
 - Call `ScrollTrigger.refresh()` after layout-changing loads. Test pinning and scrub at 320px.
 
+- **Motion beyond scroll reveals:** a CSS-only welcome screen on every full load (`components/layout/welcome-screen.tsx`; the hero timeline and the hero `CountUp` wait for it through `welcomeDelay()` in `lib/welcome.ts`); looping ambient shapes (`FloatingHexes`, pulses) use transform and opacity only; the hero photo rotates (`HeroSlides`, only the first photo is preloaded). Every loop and the slideshow stop under reduced motion and under the footer's pause control (`data-motion="paused"` on `<html>`, WCAG 2.2.2). Never add a looping animation without that.
+
 ## 12. Performance: Lighthouse at least 95 on mobile (accessibility and SEO 100)
 
 LCP under 2.0s, CLS under 0.05, INP under 200ms, first-load JS per route under 150 KB gzip. LCP image uses `preload`. At most 2 font families, `display: "swap"`. Keep GSAP out of routes that don't animate. Images under about 350 KB. Check with `npm run build && npm run test:lighthouse`.
