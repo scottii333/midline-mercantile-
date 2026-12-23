@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo } from "react";
+import { useMemo, type FormEvent } from "react";
 
 import { Input } from "@/components/ui/input";
 import {
@@ -31,6 +31,18 @@ type PhoneFieldProps = {
   isInvalid: boolean;
   describedBy?: string;
 };
+
+/** The number field takes digits only: other keys are refused and pasted text is cleaned. */
+function rejectNonDigits(event: FormEvent<HTMLInputElement>) {
+  const typed = (event.nativeEvent as InputEvent).data;
+  if (typed && /\D/.test(typed)) event.preventDefault();
+}
+
+function keepDigits(event: FormEvent<HTMLInputElement>) {
+  const input = event.currentTarget;
+  const clean = input.value.replace(/\D/g, "");
+  if (clean !== input.value) input.value = clean;
+}
 
 function Flag({ code, className }: { code: string; className?: string }) {
   return (
@@ -105,7 +117,10 @@ export function PhoneField({
         id={id}
         name="phone"
         type="tel"
-        inputMode="tel"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        onBeforeInput={rejectNonDigits}
+        onInput={keepDigits}
         autoComplete="tel-national"
         maxLength={30}
         placeholder={text.placeholder}
