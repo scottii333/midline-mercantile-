@@ -35,8 +35,7 @@ const HEXES: readonly Hex[] = [
 
 /**
  * Decorative hexagons that drift and turn on a loop, behind the text of a dark section. Needs a
- * positioned, `overflow-hidden` parent. Static under reduced motion; the footer's pause control
- * stops them.
+ * positioned, `overflow-hidden` parent. Static under reduced motion.
  */
 export function FloatingHexes({ className }: { className?: string }) {
   return (

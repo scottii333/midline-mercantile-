@@ -20,7 +20,7 @@ type State = { active: number; previous: number | null };
  * The hero photo, rotating through the activities with a crossfade and a slow push-in. Only the
  * first photo is in the page and it is the preloaded LCP image; the others are fetched after the
  * page has loaded, so they never compete with it. It stays on the first photo under reduced
- * motion, pauses in a hidden tab, and stops when the footer's pause control is on.
+ * motion and pauses in a hidden tab.
  */
 export function HeroSlides({ slides }: { slides: readonly HeroSlide[] }) {
   const [state, setState] = useState<State>({ active: 0, previous: null });
@@ -34,7 +34,7 @@ export function HeroSlides({ slides }: { slides: readonly HeroSlide[] }) {
     let warmup: ReturnType<typeof setTimeout> | undefined;
 
     function tick() {
-      if (document.hidden || document.documentElement.dataset.motion === "paused") return;
+      if (document.hidden) return;
       setState((current) => ({
         active: (current.active + 1) % slides.length,
         previous: current.active,

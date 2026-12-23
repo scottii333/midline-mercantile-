@@ -415,10 +415,3 @@
     transform: rotate(360deg);
   }
 }
-
-/* The footer's pause control stops every ambient loop (WCAG 2.2.2). */
-html[data-motion="paused"] *,
-html[data-motion="paused"] *::before,
-html[data-motion="paused"] *::after {
-  animation-play-state: paused !important;
-}

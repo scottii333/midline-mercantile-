@@ -3,7 +3,6 @@ import { Suspense } from "react";
 
 import { CurrentYear } from "@/components/layout/current-year";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
-import { MotionToggle } from "@/components/layout/motion-toggle";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
@@ -60,13 +59,20 @@ export async function SiteFooter() {
               <Link href="/privacy" className={LINK}>
                 {ui.privacy}
               </Link>
+              <a
+                href={COMPANY.group.url}
+                target="_blank"
+                rel="noopener"
+                className={`${LINK} gap-3`}
+              >
+                <span>
+                  {COMPANY.group.name[locale]}
+                  <span className="sr-only"> ({ui.newTab})</span>
+                </span>
+                <ArrowIcon />
+              </a>
             </nav>
             <div className="flex flex-wrap items-center gap-6">
-              <MotionToggle
-                pauseLabel={ui.pauseMotion}
-                playLabel={ui.playMotion}
-                className={LINK}
-              />
               <LanguageSwitcher label={ui.footerLanguageLabel} className="text-nav text-bone/85" />
             </div>
           </div>
