@@ -1,7 +1,6 @@
-import Image from "next/image";
-
 import { HeroMotion } from "@/components/motion/hero-motion";
 import { CountUp } from "@/components/motion/count-up";
+import { HeroSlides } from "@/components/motion/hero-slides";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -13,6 +12,15 @@ import { HERO } from "@/content/home";
 import { PHOTOS } from "@/content/media";
 import { getLocale } from "@/lib/i18n/locale";
 
+/** The first photo is the preloaded one; the rest follow the four activities. */
+const SLIDE_PHOTOS = [
+  PHOTOS.hero,
+  PHOTOS.crane,
+  PHOTOS.trucks,
+  PHOTOS.gypsum,
+  PHOTOS.glass,
+] as const;
+
 const FIGURES = [
   COMPANY.figures.activities,
   COMPANY.figures.suppliers,
@@ -20,25 +28,17 @@ const FIGURES = [
   COMPANY.figures.colleagues,
 ] as const;
 
-/** Full-screen aerial photo. The photo settles, the headline rises, the facts count up. */
+/** Full-screen photo that changes between the activities. The headline rises, the facts count up. */
 export async function HeroSection() {
   const locale = await getLocale();
   const text = HERO[locale];
-  const photo = PHOTOS.hero;
+  const slides = SLIDE_PHOTOS.map((photo) => ({ image: photo.image, alt: photo.alt[locale] }));
   return (
     <HeroMotion className="on-dark relative isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-night text-bone">
       <div data-bleed className="absolute inset-0 -z-10">
         <div data-hero-image-drift className="absolute inset-x-0 -inset-y-[8%]">
           <div data-hero-image className="absolute inset-0">
-            <Image
-              src={photo.image}
-              alt={photo.alt[locale]}
-              fill
-              preload
-              sizes="100vw"
-              quality={70}
-              className="object-cover"
-            />
+            <HeroSlides slides={slides} />
           </div>
         </div>
         <div className="absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/20" />

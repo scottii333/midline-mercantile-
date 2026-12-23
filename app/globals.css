@@ -76,6 +76,12 @@
       transform: translate3d(0, -28px, 0) rotate(14deg);
     }
   }
+  --animate-push-in: push-in 11s linear forwards;
+  @keyframes push-in {
+    to {
+      transform: scale(1.1);
+    }
+  }
   --animate-ping-ring: ping-ring 3.2s ease-out infinite;
   @keyframes ping-ring {
     0% {
