@@ -88,6 +88,7 @@ tests/e2e/               Playwright specs
 ```
 
 - **Server Components by default.** `"use client"` only on the smallest interactive leaf (motion wrappers, mobile nav, form). Never on a page or section.
+- The header and footer come from `PageFrame` in `app/[lang]/layout.tsx`, so every page, the 404 and the error page have them. Never wrap a page in `PageFrame` again.
 - Pages stay thin: a page composes sections, sections compose `ui/`, data comes from `content/`.
 - Import through `@/`. No barrel `index.ts`. Named exports, one component per file, kebab-case files.
 - Under Cache Components, wrap dynamic data in `<Suspense>` and keep the static shell large. Do not read `cookies()`, `headers()` or `searchParams` during render.
