@@ -8,7 +8,7 @@ type EyebrowProps = ComponentProps<"div"> & {
   as?: "div" | "h2";
 };
 
-/** Small label above a heading, led by a signal rule. A pill in round sections, a square tag in sharp ones. A label, not body text, so it is not a <p>. */
+/** Small label above a heading, led by the logo's hexagon. A label, not body text, so it is not a <p>. */
 export function Eyebrow({
   className,
   tone = "dark",
@@ -19,15 +19,16 @@ export function Eyebrow({
   return (
     <Tag
       className={cn(
-        "inline-flex w-fit items-center gap-3 rounded-chip border px-4 py-1.5 text-eyebrow font-semibold uppercase",
-        tone === "dark"
-          ? "border-silver bg-mist text-slate-mute"
-          : "border-bone/30 bg-bone/10 text-signal-soft",
+        "flex w-fit items-center gap-2.5 text-nav font-semibold",
+        tone === "dark" ? "text-slate-mute" : "text-bone",
         className,
       )}
       {...props}
     >
-      <span aria-hidden="true" className="h-0.5 w-8 shrink-0 bg-signal" />
+      <span
+        aria-hidden="true"
+        className="h-3 w-2.5 shrink-0 bg-signal [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]"
+      />
       {children}
     </Tag>
   );
