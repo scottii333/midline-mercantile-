@@ -5,71 +5,42 @@ import { COMPANY } from "@/content/company";
 import { SUPPLIERS } from "@/content/home";
 import { getLocale } from "@/lib/i18n/locale";
 
-const PILL =
-  "inline-flex rounded-chip border border-silver bg-paper px-8 py-3 text-title font-semibold whitespace-nowrap shadow-card";
-
-function SupplierRow({ isCopy = false }: { isCopy?: boolean }) {
-  return (
-    <ul
-      aria-hidden={isCopy ? "true" : undefined}
-      className="relative flex shrink-0 items-center gap-6 pe-6"
-    >
-      {COMPANY.suppliers.map((name) => (
-        <li key={name} className="flex items-center gap-6">
-          <span className={PILL}>{name}</span>
-          <span
-            aria-hidden="true"
-            className="size-3 shrink-0 rounded-chip bg-signal ring-4 ring-mist"
-          />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/**
- * The five partner makers as pills threaded on one line, the "midline", in a slow loop that
- * pauses on hover. A wrapped static list of pills under reduced motion.
- */
+/** The five partner makers as one large type list, all readable at once. Names only, never logos. */
 export async function SuppliersSection() {
   const locale = await getLocale();
   const { eyebrow, title, note } = SUPPLIERS[locale];
   return (
     <section id="suppliers" aria-labelledby="suppliers-title" className="bg-bone px-3 py-3 lg:px-8">
-      <div className="shape-sharp relative isolate overflow-hidden rounded-band bg-linear-to-b from-mist to-paper py-20 lg:py-32">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 hex-field-light opacity-15" />
+      <div className="shape-sharp overflow-hidden rounded-band bg-mist py-16 lg:py-24">
         <Reveal>
           <Container>
-            <div data-reveal className="max-w-3xl">
-              <Eyebrow>{eyebrow}</Eyebrow>
-              <h2 id="suppliers-title" className="mt-4 text-headline font-semibold text-balance">
-                {title}
-              </h2>
-              <p className="mt-4 text-lede text-slate-mute">{note}</p>
-            </div>
-            <div
-              data-reveal="rise"
-              className="mt-12 overflow-hidden mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] py-6 lg:mt-16"
-              dir="ltr"
-            >
-              <div className="relative flex w-max animate-marquee hover:paused motion-reduce:hidden">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-linear-to-r from-silver via-signal to-silver"
-                />
-                <SupplierRow />
-                <SupplierRow isCopy />
+            <div data-reveal className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
+              <div className="lg:col-span-8">
+                <Eyebrow>{eyebrow}</Eyebrow>
+                <h2 id="suppliers-title" className="mt-4 text-title font-semibold text-balance">
+                  {title}
+                </h2>
               </div>
-              <div className="hidden motion-reduce:block">
-                <ul className="flex flex-wrap gap-4">
-                  {COMPANY.suppliers.map((name) => (
-                    <li key={name} className={PILL}>
-                      {name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <p className="text-lede text-slate-mute lg:col-span-4 lg:text-end">{note}</p>
             </div>
+            <ul className="mt-10 lg:mt-14">
+              {COMPANY.suppliers.map((name) => (
+                <li key={name} className="relative py-4 lg:py-5">
+                  <span
+                    aria-hidden="true"
+                    data-reveal="line"
+                    className="absolute inset-x-0 top-0 h-px bg-signal-deep/40"
+                  />
+                  <span
+                    data-reveal="side"
+                    className="block font-sans text-maker font-semibold"
+                    lang="en"
+                  >
+                    <bdi>{name}</bdi>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </Container>
         </Reveal>
       </div>
