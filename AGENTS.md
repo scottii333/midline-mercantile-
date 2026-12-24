@@ -78,7 +78,7 @@ components/
   ui/                    primitives: button, container, arrow-icon, eyebrow
   layout/                site-header, site-footer, mobile-nav, language-switcher
   sections/              hero, stats, activities, sustainability, partners, why, about, contact
-  motion/                "use client" GSAP wrappers: reveal, count-up, parallax-media, word-scrub
+  motion/                "use client" GSAP wrappers: reveal, count-up, parallax-media, expand-media, activity-story, word-scrub
   seo/                   json-ld
 content/                 typed content, English + Arabic side by side
 lib/                     pure helpers: i18n, seo, enquiry validation, gsap, utils
@@ -98,7 +98,7 @@ tests/e2e/               Playwright specs
 - Pages live in `app/[lang]/`. English is at the root (`/privacy`), Arabic at `/ar/...`, right-to-left. `proxy.ts` rewrites English paths to `/en/...` internally and redirects `/en/...` back to the root.
 - Get the language with `getLocale()` (`@/lib/i18n/locale`) in Server Components and `useLocale()` (`@/hooks/use-locale`) in Client Components. Link through `@/components/ui/link`, which adds `/ar` itself.
 - Every user-facing string exists in both languages (`{ en, ar }` in `content/`). Never hardcode text in components.
-- Logical classes only (`ms/me`, `ps/pe`, `start/end`, `border-s/e`, `text-start/end`). Keep phone numbers and emails `dir="ltr"`. Flip horizontal GSAP motion in RTL. Split text by words, never letters (Arabic letters join).
+- Logical classes only (`ms/me`, `ps/pe`, `start/end`, `border-s/e`, `text-start/end`). Keep phone numbers and emails `dir="ltr"`. Flip horizontal GSAP motion in RTL. Split text by words, never letters (Arabic letters join). Arabic headings use line-height 1.25 (set in `globals.css`): the marks collide at Latin display leading.
 - Arabic is **not indexed** until a native speaker reviews it: `INDEXED_LOCALES` in `lib/i18n/config.ts` stays `["en"]`.
 
 ## 7. Code quality (no spaghetti)
@@ -121,7 +121,12 @@ tests/e2e/               Playwright specs
 
 - **Image-led.** Real-looking photography carries every section. Icons are for UI controls only, no emoji, inline SVG with `aria-hidden`. Every image goes through `next/image` with width/height or `fill`, AVIF/WebP, and a real `alt` (no keyword stuffing, `alt=""` if decorative).
 - **No template look.** No "hero + three cards + footer". Every section has its own layout idea and one simple, distinct motion (sticky photo story, horizontal scroll, pinned counters, parallax band, word scrub). If a section could belong to any other site, redo it.
-- Dark sections carry the `on-dark` class so the focus ring flips to a light blue. Surface rhythm: no two neighbouring sections share a surface. Texture comes from `hex-field` / `hex-field-light` on an `aria-hidden` layer, never on text.
+- **One layout idea per section (Dec 2026):** hero = photo tabs beside the buttons, facts on a `sheet-tab` panel rising from the next section; activities = panels that stack under their title bars (`deck` variant, CSS sticky); sustainability = photo that opens from a frame; suppliers = large type list, all five names readable at once (no marquee); why = hexagon photo with three reasons on each side; about = heading cut into the photo's corner; contact = display headline beside the form; footer = name across the full width (`wordmark`).
+- Section labels (`Eyebrow`) are plain text with a small hexagon, never a pill or chip. Points are hairline rows, never chips.
+- Text over a photo is checked against every photo it can sit on (five in the hero), at 390, 768 and 1440: at least 4.5:1, or 3:1 for large text.
+- Each activity's quote link chooses that activity in the form (`QuoteLink`, `lib/enquiry/interest-store.ts`).
+- References for layout ideas, never for code or copy: Terminal Industries, WEIMA, Q-Industrial, Citadel, Haven (all on Awwwards).
+- Dark sections carry the `on-dark` class so the focus ring flips to a light blue. Surface rhythm: no two neighbouring sections share a surface. Texture comes from `hex-field` on an `aria-hidden` layer, never on text.
 - Palette is sampled from the logo (indigo `ink`/`night`/`deep`, `signal` cyan-blue, `signal-deep`, silver `steel`/`sand`, cool `bone`/`paper`); tokens in `globals.css`. Re-measure from `design/logo-master.png`, never eyeball. Large scale contrast, hairline dividers, calm and industrial, not playful.
 - **Logo:** the owner's artwork is `design/logo-master.png`. The site shows the vector trace `public/images/logo.svg` (layered paths with real gradients); favicon, Apple and manifest icons are PNGs cut from the master. Never redraw or recolour it. The header is paper (the logo's own ground) with a two-line lockup and a navy-to-blue edge; `brandLines()` builds the lockup. `proxy.ts` must exclude every root icon file by exact name.
 - Never give a colour token the same name as a text-size token: `text-field` is both, and the colour wins silently.
@@ -141,14 +146,14 @@ tests/e2e/               Playwright specs
 - Animate only `transform`, `opacity` and `clip-path`. Never width, height, top, left or margin.
 - `gsap.matchMedia()` for breakpoints. Under `prefers-reduced-motion: reduce`, show the final state with no motion.
 - **Never hide the LCP element** waiting for JS. Content is fully readable without JS; animation only enhances.
-- **Every section animates in** through `<Reveal>` with `data-reveal` on its main blocks (2–6 per section), scrubbed to scroll. Numbers use `<CountUp>`; the server HTML holds the final number. Exceptions: header, nav, skip link, form inputs while typing, legal pages, reduced motion.
+- **Every section animates in** through `<Reveal>` with `data-reveal` on its main blocks (2–6 per section), scrubbed to scroll. Numbers use `<CountUp>`; the server HTML holds the final number. Entrances finish by 74% of the viewport, so a heading never rests half-uncovered. Exceptions: header, nav, skip link, form inputs while typing, legal pages, reduced motion.
 - Call `ScrollTrigger.refresh()` after layout-changing loads. Test pinning and scrub at 320px.
 
 - **Motion beyond scroll reveals:** a CSS-only welcome screen on every full load (`components/layout/welcome-screen.tsx`; the hero timeline and the hero `CountUp` wait for it through `welcomeDelay()` in `lib/welcome.ts`); looping ambient shapes (`FloatingHexes`, pulses) use transform and opacity only; the hero photo rotates (`HeroSlides`, only the first photo is preloaded). Every loop and the slideshow stop under reduced motion. The owner removed the footer pause button (Dec 2026); do not add it back without asking (WCAG 2.2.2 would need another way to pause).
 
 ## 12. Performance: Lighthouse at least 95 on mobile (accessibility and SEO 100)
 
-LCP under 2.0s, CLS under 0.05, INP under 200ms, first-load JS per route under 150 KB gzip. LCP image uses `preload`. At most 2 font families, `display: "swap"`. Keep GSAP out of routes that don't animate. Images under about 350 KB. Check with `npm run build && npm run test:lighthouse`.
+LCP under 2.0s, CLS under 0.05, INP under 200ms, first-load JS per route under 150 KB gzip. LCP image uses `preload`. At most 2 font families, `display: "swap"`. Keep GSAP out of routes that don't animate. Images under about 350 KB; every `quality` value must be listed in `images.qualities` in `next.config.ts` or Next silently serves 75. Check with `npm run build && npm run test:lighthouse`.
 
 ## 13. Accessibility: WCAG 2.2 AA
 
