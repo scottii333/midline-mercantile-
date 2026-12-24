@@ -25,8 +25,8 @@ const DESKTOP_LINK =
   "inline-flex min-h-11 items-center rounded-chip px-3.5 text-nav text-ink/75 transition-colors hover:bg-mist hover:text-signal-deep aria-[current=true]:bg-mist aria-[current=true]:text-ink";
 
 /**
- * Header bar. Desktop: anchor links with the current section in a pill. Small screens: the logo and
- * the menu button (see MobileMenu).
+ * Header bar. Desktop: anchor links in the true centre, with the current section in a pill, and
+ * equal columns on each side. Small screens: the logo and the menu button (see MobileMenu).
  */
 export function HeaderNav({
   lines,
@@ -41,7 +41,7 @@ export function HeaderNav({
   const activeId = useActiveSection(["top", ...links.map((link) => link.id), "contact"]);
 
   return (
-    <div className="flex h-16 items-center justify-between gap-4">
+    <div className="flex h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
       <SiteLogo homeLabel={homeLabel} lines={lines} />
 
       <nav aria-label={navLabel} className="hidden items-center lg:flex">
@@ -57,7 +57,7 @@ export function HeaderNav({
         ))}
       </nav>
 
-      <div className="hidden items-center gap-5 lg:flex">
+      <div className="hidden items-center justify-end gap-5 lg:flex">
         <LanguageSwitcher label={languageLabel} className="text-nav text-ink/75" />
         <Link href="/#contact" className={buttonVariants({ variant: "brand" })}>
           {quote}
