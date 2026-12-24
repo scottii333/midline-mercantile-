@@ -5,7 +5,7 @@ import { UI } from "@/content/ui";
 import { brandLines } from "@/lib/brand";
 import { getLocale } from "@/lib/i18n/locale";
 
-/** Fixed bar over the first (dark) section. Opaque enough to read on any photo behind it. */
+/** Fixed bar over the first (dark) section, opaque enough to read on any photo. Its edge shows how far down the page you are. */
 export async function SiteHeader() {
   const locale = await getLocale();
   const ui = UI[locale];
@@ -24,7 +24,11 @@ export async function SiteHeader() {
           languageLabel={ui.languageLabel}
         />
       </div>
-      <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-0.5 ${HEADER_EDGE}`} />
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-silver" />
+      <span
+        aria-hidden="true"
+        className={`scroll-edge absolute inset-x-0 bottom-0 h-0.5 ${HEADER_EDGE}`}
+      />
     </header>
   );
 }
