@@ -5,6 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * The stacked activity panels need room and motion. Keep in step with DECK_QUERY in
+ * components/motion/activity-story.tsx.
+ */
+@custom-variant deck {
+  @media (min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/*
  * Design tokens for Midline Mercantile. Anchored on the logo's navy, blue and silver, softened so
  * large areas stay calm: a lifted navy (dusk, tide) for dark bands, a blue wash (mist) and cool
  * silver neutrals for light ones. shadcn semantic tokens (:root below) map onto these.
@@ -51,6 +61,10 @@
   --text-figure: clamp(3.25rem, 1.5rem + 7.5vw, 8rem);
   --text-figure--line-height: 0.85;
   --text-figure--letter-spacing: -0.05em;
+  /* Maker names: the longest one fits on a single line from 320px up. */
+  --text-maker: clamp(1.5rem, 0.3rem + 6.9vw, 6.75rem);
+  --text-maker--line-height: 1.05;
+  --text-maker--letter-spacing: -0.035em;
   --text-lede: 1.125rem;
   --text-lede--line-height: 1.55;
   --text-nav: 0.9375rem;
@@ -60,14 +74,6 @@
   --text-eyebrow--letter-spacing: 0.18em;
   --text-field: 1rem;
   --text-field--line-height: 1.5;
-
-  /* Partner marquee: the track holds two copies, so half its width is one seamless loop. */
-  --animate-marquee: marquee 32s linear infinite;
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
 
   /* Ambient loops: transform and opacity only, so they never trigger layout. */
   --animate-hex-float: hex-float 12s ease-in-out infinite alternate;
@@ -89,18 +95,6 @@
   @keyframes push-in {
     to {
       transform: scale(1.1);
-    }
-  }
-  --animate-ping-ring: ping-ring 3.2s ease-out infinite;
-  @keyframes ping-ring {
-    0% {
-      transform: scale(1);
-      opacity: 0.6;
-    }
-    80%,
-    100% {
-      transform: scale(1.9);
-      opacity: 0;
     }
   }
   --animate-rule-pulse: rule-pulse 5s ease-in-out infinite;
@@ -142,10 +136,43 @@
   background-size: 56px 100px;
   mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 70%);
 }
-@utility hex-field-light {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66 0 50V16L28 0l28 16v34zM28 66v34M0 84l28 16 28-16M28 34 0 50M28 34l28 16' fill='none' stroke='%230b61a8' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-size: 56px 100px;
-  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 70%);
+
+/*
+ * A panel that rises from the section below into a photo: round top corners, and two inverted
+ * corners at its feet that melt it into that section. Give it the same background as that section.
+ */
+@utility sheet-tab {
+  --tab-radius: 1rem;
+  position: relative;
+  border-radius: var(--tab-radius) var(--tab-radius) 0 0;
+  @media (width >= 40rem) {
+    --tab-radius: 1.5rem;
+  }
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: var(--tab-radius);
+    height: var(--tab-radius);
+    background: inherit;
+  }
+  &::before {
+    right: 100%;
+    mask-image: radial-gradient(
+      circle at 0 0,
+      transparent calc(var(--tab-radius) - 0.5px),
+      #000 var(--tab-radius)
+    );
+  }
+  &::after {
+    left: 100%;
+    mask-image: radial-gradient(
+      circle at 100% 0,
+      transparent calc(var(--tab-radius) - 0.5px),
+      #000 var(--tab-radius)
+    );
+  }
 }
 
 /* Full-bleed band whose content lines up with <Container>: 16/24/32px gutters, capped at 1400px. */
@@ -297,6 +324,51 @@
 [dir="rtl"] *::before,
 [dir="rtl"] *::after {
   letter-spacing: normal !important;
+}
+/* Its marks above and below the letters need more room between lines than Latin headlines do. */
+[dir="rtl"] :is(h1, h2, h3) {
+  line-height: 1.25;
+}
+
+/*
+ * The header's edge is the midline: it draws across as the page scrolls. CSS only; browsers without
+ * scroll timelines, and reduced motion, show the full line.
+ */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-edge {
+      transform-origin: 0 50%;
+      animation: edge-draw linear both;
+      animation-timeline: scroll(root);
+    }
+    [dir="rtl"] .scroll-edge {
+      transform-origin: 100% 50%;
+    }
+  }
+}
+@keyframes edge-draw {
+  from {
+    transform: scaleX(0.12);
+  }
+}
+
+/*
+ * The footer wordmark spans its container. Its size follows the container's width, and each
+ * language has its own factor because the names differ in length.
+ */
+.wordmark {
+  container-type: inline-size;
+}
+.wordmark > span {
+  display: block;
+  font-size: 12.6cqi;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+[dir="rtl"] .wordmark > span {
+  font-size: 16cqi;
+  line-height: 1.5;
 }
 
 /*
