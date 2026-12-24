@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16 only serves the qualities listed here; anything else silently becomes 75.
+    qualities: [65, 70, 75],
   },
   turbopack: {
     rules: {
