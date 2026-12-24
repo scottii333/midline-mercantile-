@@ -1,6 +1,12 @@
 "use client";
 
-import { useActionState, useState, type FocusEvent, type FormEvent } from "react";
+import {
+  useActionState,
+  useState,
+  useSyncExternalStore,
+  type FocusEvent,
+  type FormEvent,
+} from "react";
 
 import { submitEnquiry, type EnquiryState } from "@/app/[lang]/actions";
 import { InterestField } from "@/components/sections/interest-field";
@@ -11,19 +17,13 @@ import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/ui/form-field";
 import { Input, Textarea } from "@/components/ui/input";
 import { PhoneField } from "@/components/ui/phone-field";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { COMPANY } from "@/content/company";
 import { DEFAULT_COUNTRY, isCountryCode, type CountryCode } from "@/content/countries";
 import type { CONTACT } from "@/content/ui";
 import { useEnquiryErrors } from "@/hooks/use-enquiry-errors";
 import { useLocale } from "@/hooks/use-locale";
-import type { EnquiryField } from "@/lib/enquiry/validation";
+import { enquiryInterest } from "@/lib/enquiry/interest-store";
+import { INTERESTS, type EnquiryField } from "@/lib/enquiry/validation";
 
 type Text = (typeof CONTACT)["en"];
 
@@ -50,8 +50,13 @@ export function ContactForm({ text }: { text: Text }) {
     state.status === "invalid" ? state.errors : {},
   );
 
-  // Choices are held here, not in the DOM, so a failed send does not reset them.
-  const [interest, setInterest] = useState<string | null>(null);
+  // Choices are held outside the DOM, so a failed send does not reset them. The interest is
+  // shared, so a quote link beside an activity can choose it.
+  const interest = useSyncExternalStore(
+    enquiryInterest.subscribe,
+    enquiryInterest.getSnapshot,
+    enquiryInterest.getServerSnapshot,
+  );
   const [country, setCountry] = useState<CountryCode>(DEFAULT_COUNTRY);
   const [isWhatsapp, setIsWhatsapp] = useState(false);
   // Each failed send returns a new state object, so the dialog opens again on every failure.
@@ -170,9 +175,9 @@ export function ContactForm({ text }: { text: Text }) {
         <InterestField
           text={text}
           value={interest}
-          error={errorOf("interest")}
+          error={interest ? undefined : errorOf("interest")}
           onChange={(next) => {
-            setInterest(next);
+            enquiryInterest.choose(INTERESTS.find((option) => option === next) ?? null);
             clear("interest");
           }}
         />

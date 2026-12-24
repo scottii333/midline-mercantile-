@@ -69,11 +69,13 @@ export type Activity = { id: ActivityId; title: string; line: string; points: st
 export const ACTIVITIES: Localized<{
   eyebrow: string;
   title: string;
+  quote: string;
   items: Activity[];
 }> = {
   en: {
     eyebrow: "What we supply",
     title: "Four activities.",
+    quote: "Get a quote",
     items: [
       {
         id: "equipment",
@@ -104,6 +106,7 @@ export const ACTIVITIES: Localized<{
   ar: {
     eyebrow: "ما نوفّره",
     title: "أربعة أنشطة.",
+    quote: "اطلب عرض سعر",
     items: [
       {
         id: "equipment",
