@@ -76,7 +76,7 @@ app/[lang]/              layout, page (thin), privacy/, not-found, error
   sitemap.ts robots.ts manifest.ts opengraph-image
 components/
   ui/                    primitives: button, container, arrow-icon, eyebrow
-  layout/                site-header, site-footer, mobile-nav, language-switcher
+  layout/                site-header, header-nav, mobile-menu, site-footer, language-switcher
   sections/              hero, stats, activities, sustainability, partners, why, about, contact
   motion/                "use client" GSAP wrappers: reveal, count-up, parallax-media, expand-media, activity-story, word-scrub
   seo/                   json-ld
@@ -132,6 +132,7 @@ tests/e2e/               Playwright specs
 - Never give a colour token the same name as a text-size token: `text-field` is both, and the colour wins silently.
 - **Form controls are ours, never the browser's:** use `Input` and `Textarea` (`components/ui/input.tsx`) and `Select` (`components/ui/select.tsx`, Base UI). The select popup opens under the field and flips above it when there is no room; never use a native `<select>`.
 - Every interactive element has hover, `focus-visible`, active and disabled states. No dead CTAs, no `href="#"`. One arrow icon everywhere (`ArrowIcon`).
+- **Mobile menu:** the header never moves or fades. Two lines turn into a cross in place, a solid navy panel drops from under the header and the labels rise row by row. No see-through fades over the page (owner disliked the old one, Dec 2026). On desktop the nav sits in the true centre.
 - SPA feel: sticky header with anchor links, active-section highlight and smooth anchor scroll (CSS `scroll-behavior`). Never hijack native scroll.
 
 ## 10. Copy rules (must not read as AI-written)
