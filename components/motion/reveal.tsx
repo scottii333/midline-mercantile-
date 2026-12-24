@@ -4,8 +4,8 @@ import { useRef, type ReactNode } from "react";
 
 import { gsap, useGSAP } from "@/lib/gsap";
 
-/** Which entrance an element gets: `data-reveal` (text), `data-reveal="card"`, `"rise"`, `"side"` or `"line"`. */
-export type RevealVariant = "text" | "card" | "rise" | "side" | "line";
+/** Which entrance an element gets: `data-reveal` (text), `data-reveal="card"`, `"rise"`, `"side"`, `"line"` or `"grow"`. */
+export type RevealVariant = "text" | "card" | "rise" | "side" | "line" | "grow";
 
 /**
  * The entrance language. Every entrance is scrubbed to scroll, so it plays forward as the element
@@ -17,6 +17,7 @@ export type RevealVariant = "text" | "card" | "rise" | "side" | "line";
  *   from that edge too. It never starts pushed toward the end edge: an offset that way would widen
  *   the page and make phones zoom out (and count as layout shift).
  * - line: a rule or hairline draws itself from the start edge.
+ * - grow: one centred object scales up into place.
  * Masks end at -10% on every side, so focus outlines, glows and shadows are never clipped.
  */
 export const REVEAL = {
@@ -41,24 +42,23 @@ export const REVEAL = {
       to: { x: 0, clipPath: "inset(-10% -10% -10% -10%)" },
     },
     line: { from: { scaleX: 0 }, to: { scaleX: 1 } },
+    grow: { from: { scale: 0.7 }, to: { scale: 1 } },
   },
   /**
-   * The entrance runs while the element's top travels from 95% to 60% of the viewport. Only the
-   * end is clamped to the page's scroll range: content near the bottom (the footer) still
-   * finishes on pages too short to lift it to 60%. The start stays unclamped, so content already
+   * The entrance runs while the element's top travels from 98% to 74% of the viewport, so a heading is
+   * whole well before it is read and never rests half-uncovered. Only the end is clamped to the
+   * page's scroll range: content near the bottom (the footer) still finishes on short pages. The start stays unclamped, so content already
    * on screen at load has start < end and shows in full, rather than both clamping to 0.
    */
-  start: "top 95%",
-  end: "clamp(top 60%)",
+  start: "top 98%",
+  end: "clamp(top 74%)",
   /** Seconds the element takes to catch up with the scroll position, so scrubbing feels smooth. */
   scrub: 0.6,
 } as const;
 
 function variantOf(element: HTMLElement): RevealVariant {
   const value = element.dataset.reveal;
-  return value === "card" || value === "rise" || value === "side" || value === "line"
-    ? value
-    : "text";
+  return value && value in REVEAL.variants ? (value as RevealVariant) : "text";
 }
 
 /** Mirrors the horizontal parts of a variant on right-to-left pages. */
