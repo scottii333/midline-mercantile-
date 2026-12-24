@@ -119,7 +119,7 @@ tests/e2e/               Playwright specs
 
 ## 9. Design rules (modern, not generic)
 
-- **Image-led.** Real-looking photography carries every section. Icons are for UI controls only, no emoji, inline SVG with `aria-hidden`. Every image goes through `next/image` with width/height or `fill`, AVIF/WebP, and a real `alt` (no keyword stuffing, `alt=""` if decorative).
+- **Image-led.** Real-looking photography carries every section. Icons are for UI controls only, no emoji, inline SVG with `aria-hidden`. Every image goes through `next/image` with width/height or `fill`, WebP, and a real `alt` (no keyword stuffing, `alt=""` if decorative).
 - **No template look.** No "hero + three cards + footer". Every section has its own layout idea and one simple, distinct motion (sticky photo story, horizontal scroll, pinned counters, parallax band, word scrub). If a section could belong to any other site, redo it.
 - **One layout idea per section (Dec 2026):** hero = photo tabs beside the buttons, facts on a `sheet-tab` panel rising from the next section; activities = panels that stack under their title bars (`deck` variant, CSS sticky); sustainability = photo that opens from a frame; suppliers = large type list, all five names readable at once (no marquee); why = hexagon photo with three reasons on each side; about = heading cut into the photo's corner; contact = display headline beside the form; footer = name across the full width (`wordmark`).
 - Section labels (`Eyebrow`) are plain text with a small hexagon, never a pill or chip. Points are hairline rows, never chips.
@@ -128,7 +128,7 @@ tests/e2e/               Playwright specs
 - References for layout ideas, never for code or copy: Terminal Industries, WEIMA, Q-Industrial, Citadel, Haven (all on Awwwards).
 - Dark sections carry the `on-dark` class so the focus ring flips to a light blue. Surface rhythm: no two neighbouring sections share a surface. Texture comes from `hex-field` on an `aria-hidden` layer, never on text.
 - Palette is sampled from the logo (indigo `ink`/`night`/`deep`, `signal` cyan-blue, `signal-deep`, silver `steel`/`sand`, cool `bone`/`paper`); tokens in `globals.css`. Re-measure from `design/logo-master.png`, never eyeball. Large scale contrast, hairline dividers, calm and industrial, not playful.
-- **Logo:** the owner's artwork is `design/logo-master.png`. The site shows the vector trace `public/images/logo.svg` (layered paths with real gradients); favicon, Apple and manifest icons are PNGs cut from the master. Never redraw or recolour it. The header is paper (the logo's own ground) with a two-line lockup and a navy-to-blue edge; `brandLines()` builds the lockup. `proxy.ts` must exclude every root icon file by exact name.
+- **Logo:** the owner's artwork is `design/logo-master.png`. The site shows the vector trace `public/images/logo.svg` (layered paths with real gradients); favicon, Apple and manifest icons are PNGs cut from the master. Never redraw or recolour it. The header is paper (the logo's own ground) with a two-line lockup and a navy-to-blue edge; `brandLines()` builds the lockup. `proxy.ts` must exclude every root icon file by exact name. `app/favicon.ico` (16, 32, 48) must exist: browsers ask for it by name.
 - Never give a colour token the same name as a text-size token: `text-field` is both, and the colour wins silently.
 - **Form controls are ours, never the browser's:** use `Input` and `Textarea` (`components/ui/input.tsx`) and `Select` (`components/ui/select.tsx`, Base UI). The select popup opens under the field and flips above it when there is no room; never use a native `<select>`.
 - Every interactive element has hover, `focus-visible`, active and disabled states. No dead CTAs, no `href="#"`. One arrow icon everywhere (`ArrowIcon`).
@@ -154,7 +154,7 @@ tests/e2e/               Playwright specs
 
 ## 12. Performance: Lighthouse at least 95 on mobile (accessibility and SEO 100)
 
-LCP under 2.0s, CLS under 0.05, INP under 200ms, first-load JS per route under 150 KB gzip. LCP image uses `preload`. At most 2 font families, `display: "swap"`. Keep GSAP out of routes that don't animate. Images under about 350 KB; every `quality` value must be listed in `images.qualities` in `next.config.ts` or Next silently serves 75. Check with `npm run build && npm run test:lighthouse`.
+LCP under 2.0s, CLS under 0.05, INP under 200ms, first-load JS per route under 150 KB gzip. LCP image uses `preload`. At most 2 font families, `display: "swap"`. Keep GSAP out of routes that don't animate. Images under about 350 KB. Photos are served from sizes saved in `public/images/sized` through `lib/image-loader.ts`, never from Vercel's image optimizer: its free quota ran out in Dec 2026 and the live site lost its photos. After adding or replacing a photo run `npm run images` and commit the result; SVGs take `unoptimized`. Check with `npm run build && npm run test:lighthouse`.
 
 ## 13. Accessibility: WCAG 2.2 AA
 
