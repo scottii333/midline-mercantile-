@@ -34,7 +34,14 @@ export function SiteLogo({ homeLabel, lines, onNavigate }: SiteLogoProps) {
       onClick={handleClick}
       className="flex min-h-12 min-w-0 items-center gap-3 text-ink"
     >
-      <Image src={SITE.logo} alt="" width={48} height={48} className="size-12 shrink-0" />
+      <Image
+        src={SITE.logo}
+        alt=""
+        width={48}
+        height={48}
+        unoptimized
+        className="size-12 shrink-0"
+      />
       <span className="flex min-w-0 flex-col">
         <span className="text-xl leading-none font-extrabold tracking-widest uppercase">
           {lines.top}

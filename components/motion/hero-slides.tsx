@@ -79,7 +79,6 @@ export function HeroSlides({ slides }: { slides: readonly HeroSlide[] }) {
                 fill
                 preload={index === 0}
                 sizes="100vw"
-                quality={70}
                 className="object-cover"
               />
             </div>

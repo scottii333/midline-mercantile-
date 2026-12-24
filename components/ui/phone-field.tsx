@@ -51,6 +51,7 @@ function Flag({ code, className }: { code: string; className?: string }) {
       alt=""
       width={24}
       height={16}
+      unoptimized
       className={cn("h-4 w-6 shrink-0 rounded-[3px] border border-silver object-cover", className)}
     />
   );

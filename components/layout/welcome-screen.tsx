@@ -19,7 +19,7 @@ export async function WelcomeScreen() {
         <span className="welcome-line" />
         <span className="welcome-logo">
           <span className="welcome-orbit" />
-          <Image src={SITE.logo} alt="" width={96} height={96} className="size-24" />
+          <Image src={SITE.logo} alt="" width={96} height={96} unoptimized className="size-24" />
         </span>
         <p className="welcome-name">{COMPANY.name[locale]}</p>
       </div>

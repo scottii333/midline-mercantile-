@@ -20,14 +20,7 @@ export async function SustainabilitySection() {
     >
       <ExpandMedia>
         <ParallaxMedia>
-          <Image
-            src={PHOTOS.city.image}
-            alt=""
-            fill
-            sizes="100vw"
-            quality={70}
-            className="object-cover"
-          />
+          <Image src={PHOTOS.city.image} alt="" fill sizes="100vw" className="object-cover" />
         </ParallaxMedia>
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/45 via-40% to-transparent" />
       </ExpandMedia>
