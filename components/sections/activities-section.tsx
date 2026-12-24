@@ -1,4 +1,4 @@
-import { ActivityStory, type StoryFrame } from "@/components/motion/activity-story";
+import { ActivityStory } from "@/components/motion/activity-story";
 import { Reveal } from "@/components/motion/reveal";
 import { ActivityItem } from "@/components/sections/activity-item";
 import { Container } from "@/components/ui/container";
@@ -14,21 +14,17 @@ const ACTIVITY_PHOTOS: Record<ActivityId, Photo> = {
   glass: PHOTOS.glass,
 };
 
-/** The four activities as a sticky photo story: the photo stays, the text scrolls past it. */
+/** The four activities as large photo panels that stack as you scroll, each with its own quote link. */
 export async function ActivitiesSection() {
   const locale = await getLocale();
-  const { eyebrow, title, items } = ACTIVITIES[locale];
-  const frames: StoryFrame[] = items.map((item) => ({
-    id: item.id,
-    image: ACTIVITY_PHOTOS[item.id].image,
-  }));
+  const { eyebrow, title, quote, items } = ACTIVITIES[locale];
   return (
     <section
       id="activities"
       aria-labelledby="activities-title"
       className="bg-sand px-3 py-3 lg:px-8"
     >
-      <div className="shape-sharp rounded-band bg-paper py-20 lg:py-32">
+      <div className="shape-sharp rounded-band bg-paper pt-16 pb-4 lg:pt-24 lg:pb-0">
         <Reveal>
           <Container>
             <div data-reveal>
@@ -37,8 +33,8 @@ export async function ActivitiesSection() {
                 {title}
               </h2>
             </div>
-            <div className="mt-12 lg:mt-20">
-              <ActivityStory frames={frames}>
+            <div className="mt-10 lg:mt-14">
+              <ActivityStory>
                 <ol>
                   {items.map((activity, index) => (
                     <ActivityItem
@@ -46,6 +42,7 @@ export async function ActivitiesSection() {
                       activity={activity}
                       index={index}
                       photo={ACTIVITY_PHOTOS[activity.id]}
+                      quote={quote}
                       locale={locale}
                     />
                   ))}

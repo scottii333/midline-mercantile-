@@ -1,73 +1,83 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
-import { useRef, type ReactNode } from "react";
+import { useRef, type FocusEvent, type ReactNode } from "react";
 
 import { gsap, useGSAP } from "@/lib/gsap";
 
+/** When the panels stack. Same condition as the `deck` variant in globals.css. */
+const DECK_QUERY =
+  "(min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference)";
+
 const STORY = {
-  /** The next photo wipes up while its text block travels from 75% to 25% of the screen. */
-  start: "top 75%",
-  end: "top 25%",
+  /** Each photo settles from this scale while its panel comes up the screen. */
+  imageScale: 1.18,
+  /** The panel being covered steps back to this. */
+  covered: { scale: 0.96, opacity: 0.35 },
   scrub: 0.6,
-  /** The circuit line beside the list draws from the top while the list crosses the screen. */
-  spineStart: "top 60%",
-  spineEnd: "bottom 70%",
-  /** The incoming photo settles from this scale, so it drifts slower than its frame. */
-  imageScale: 1.2,
 } as const;
 
-export type StoryFrame = { id: string; image: StaticImageData };
-
-type ActivityStoryProps = { frames: readonly StoryFrame[]; children: ReactNode };
+/**
+ * Keyboard focus can land on a panel that others cover, and the browser sees no need to scroll as
+ * the panel is stuck on screen. This scrolls to where that panel is on top.
+ */
+function handleFocus(event: FocusEvent<HTMLElement>) {
+  if (!event.target.matches(":focus-visible") || !window.matchMedia(DECK_QUERY).matches) return;
+  const item = event.target.closest<HTMLElement>("[data-story-item]");
+  const list = item?.parentElement;
+  if (!item || !list) return;
+  let top = list.getBoundingClientRect().top + window.scrollY;
+  for (const panel of list.children) {
+    if (panel === item) break;
+    top += panel.getBoundingClientRect().height;
+  }
+  window.scrollTo({ top: top - parseFloat(getComputedStyle(item).top) });
+}
 
 /**
- * Sticky photo story. On desktop one photo frame stays pinned beside the text; as each text block
- * scrolls in, its photo wipes up over the last (scrubbed, so it reverses on the way back). On
- * mobile and under reduced motion there is no frame: each block shows its own photo (see the
- * section), so nothing here is needed.
+ * Stacked activity panels. The stacking itself is CSS (`position: sticky`, see ActivityItem), so it
+ * works without this file; here the photos settle and each covered panel steps back, scrubbed.
+ * On small or short screens and under reduced motion the panels are a plain list.
  */
-export function ActivityStory({ frames, children }: ActivityStoryProps) {
+export function ActivityStory({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        const items = gsap.utils.toArray<HTMLElement>("[data-story-item]");
-        const photos = gsap.utils.toArray<HTMLElement>("[data-story-frame]");
-        gsap.fromTo(
-          "[data-story-spine]",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
+      const items = gsap.utils.toArray<HTMLElement>("[data-story-item]", scope.current);
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        items.forEach((item) => {
+          gsap.fromTo(
+            item.querySelector("[data-story-photo]"),
+            { scale: STORY.imageScale },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: item,
+                start: "top bottom",
+                end: "top 15%",
+                scrub: STORY.scrub,
+              },
+            },
+          );
+        });
+      });
+
+      mm.add(DECK_QUERY, () => {
+        items.slice(0, -1).forEach((item, index) => {
+          gsap.to(item.querySelector("[data-story-body]"), {
+            ...STORY.covered,
+            transformOrigin: "50% 0%",
             ease: "none",
             scrollTrigger: {
-              trigger: "[data-story-list]",
-              start: STORY.spineStart,
-              end: STORY.spineEnd,
+              trigger: items[index + 1],
+              start: "top 80%",
+              end: "top 15%",
               scrub: STORY.scrub,
             },
-          },
-        );
-        photos.forEach((photo, index) => {
-          if (index === 0) return;
-          const trigger = {
-            trigger: items[index],
-            start: STORY.start,
-            end: STORY.end,
-            scrub: STORY.scrub,
-          };
-          gsap.fromTo(
-            photo,
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: trigger },
-          );
-          gsap.fromTo(
-            photo.querySelector("img"),
-            { scale: STORY.imageScale },
-            { scale: 1, ease: "none", scrollTrigger: trigger },
-          );
+          });
         });
       });
     },
@@ -75,35 +85,8 @@ export function ActivityStory({ frames, children }: ActivityStoryProps) {
   );
 
   return (
-    <div ref={scope} className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-      <div className="hidden lg:col-span-5 lg:block motion-reduce:lg:hidden">
-        <div className="sticky top-24 aspect-4/5 max-h-[calc(100dvh-8rem)] w-full overflow-hidden rounded-card bg-deep">
-          {frames.map((frame, index) => (
-            <div
-              key={frame.id}
-              data-story-frame
-              style={{ zIndex: index }}
-              className="absolute inset-0 overflow-hidden"
-            >
-              <Image
-                src={frame.image}
-                alt=""
-                fill
-                sizes="(min-width: 1400px) 560px, 40vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-      <div data-story-list className="relative lg:col-span-7">
-        <span
-          aria-hidden="true"
-          data-story-spine
-          className="absolute inset-y-0 start-[0.9375rem] hidden w-0.5 origin-top bg-linear-to-b from-signal-deep to-signal lg:block"
-        />
-        {children}
-      </div>
+    <div ref={scope} onFocus={handleFocus}>
+      {children}
     </div>
   );
 }
