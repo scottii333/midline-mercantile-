@@ -29,7 +29,10 @@ const FIGURES = [
   COMPANY.figures.colleagues,
 ] as const;
 
-/** Full-screen photo that changes between the activities. The headline rises, the facts count up. */
+/**
+ * Full-screen photo that changes between the activities, with the photo tabs beside the buttons.
+ * The facts sit on a panel that rises from the section below, so the two screens join.
+ */
 export async function HeroSection() {
   const locale = await getLocale();
   const text = HERO[locale];
@@ -42,58 +45,60 @@ export async function HeroSection() {
             <HeroSlides slides={slides} />
           </div>
         </div>
-        <div className="absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/20" />
-        <div aria-hidden="true" className="absolute inset-0 hex-field opacity-20" />
+        <div className="absolute inset-0 bg-linear-to-t from-night via-night/60 to-transparent lg:via-night/45" />
+        <div className="absolute inset-0 bg-linear-to-r from-night/60 to-transparent to-70% rtl:bg-linear-to-l" />
       </div>
       <FloatingHexes />
 
-      <Container className="pt-32 pb-8 lg:pb-12">
+      <Container className="pt-28">
         <Eyebrow tone="light" data-hero-rise>
           {text.eyebrow}
         </Eyebrow>
         <h1
           id="hero-title"
           data-hero-title
-          className="mt-5 max-w-[14ch] text-display font-semibold text-balance"
+          className="mt-4 text-display font-semibold text-balance lg:mt-5"
         >
           {text.title}
         </h1>
-        <p data-hero-rise className="mt-6 max-w-[34ch] text-lede text-bone/85">
-          {text.lede}
-        </p>
-        <div data-hero-fade className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/#contact" className={buttonVariants({ variant: "signal", size: "lg" })}>
-            {text.primary}
-            <ArrowIcon />
-          </Link>
-          <Link href="/#activities" className={buttonVariants({ variant: "outline", size: "lg" })}>
-            {text.secondary}
-          </Link>
-        </div>
-
-        <div data-hero-fade className="mt-10 lg:mt-12">
-          <HeroSlideStatus
-            labels={text.slides.labels}
-            groupLabel={text.slides.group}
-            goLabel={text.slides.go}
-          />
+        <div className="mt-5 grid gap-6 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-5">
+            <p data-hero-rise className="text-lede text-bone">
+              {text.lede}
+            </p>
+            <div data-hero-fade className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Link href="/#contact" className={buttonVariants({ variant: "signal", size: "lg" })}>
+                {text.primary}
+                <ArrowIcon />
+              </Link>
+              <Link
+                href="/#activities"
+                className={buttonVariants({ variant: "outline", size: "lg" })}
+              >
+                {text.secondary}
+              </Link>
+            </div>
+          </div>
+          <div data-hero-fade className="lg:col-span-7">
+            <HeroSlideStatus
+              labels={text.slides.labels}
+              groupLabel={text.slides.group}
+              goLabel={text.slides.go}
+            />
+          </div>
         </div>
 
         <dl
           data-hero-fade
-          className="mt-6 grid grid-cols-2 overflow-hidden rounded-card border border-bone/25 bg-night/70 md:backdrop-blur-md lg:grid-cols-4 lg:rounded-full"
+          className="sheet-tab mt-6 grid grid-cols-2 gap-x-6 gap-y-3 bg-sand px-5 pt-5 pb-3 text-ink sm:px-8 lg:mt-12 lg:grid-cols-4 lg:px-10 lg:pt-8 lg:pb-5"
         >
           {text.facts.map((fact, index) => (
-            <div
-              key={fact.label}
-              data-hero-cell
-              className="border-bone/20 px-6 py-5 even:border-s nth-[n+3]:border-t lg:px-8 lg:not-first:border-s lg:nth-[n+3]:border-t-0"
-            >
-              <dd className="text-headline font-semibold">
+            <div key={fact.label} data-hero-cell className="flex items-baseline gap-2 lg:gap-3">
+              <dt className="order-2 text-nav text-slate-mute">{fact.label}</dt>
+              <dd className="text-title font-semibold lg:text-headline">
                 <CountUp value={FIGURES[index]} isScrubbed={false} />
                 {fact.hasPlus ? "+" : null}
               </dd>
-              <dt className="mt-1 text-nav text-bone/75">{fact.label}</dt>
             </div>
           ))}
         </dl>
